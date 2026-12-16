@@ -21,7 +21,7 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
           <img
              src="keti_studios_logo.png"
              alt="Keti Studios"
-             className="h-11 sm:h-14 w-auto object-contain hover:scale-105 transition-transform"
+             className="h-8 sm:h-10 w-auto object-contain hover:scale-105 transition-transform"
           />
         </a>
           </div>
