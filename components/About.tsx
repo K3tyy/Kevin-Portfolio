@@ -28,7 +28,7 @@ const About: React.FC<AboutProps> = ({ language }) => {
               <div className="relative overflow-hidden rounded-2xl border-4 border-zinc-800 bg-zinc-900 aspect-square sm:aspect-[4/5] flex items-center justify-center">
                 <img 
                   src="kevin_pic.jpg" 
-                  alt="Kevin KETI Creator" 
+                  alt="Kevin, Keti Studios" 
                   className="w-full h-full object-cover grayscale contrast-115 brightness-95 opacity-90 hover:opacity-100 hover:grayscale-0 hover:brightness-105 hover:scale-105 transition-all duration-700"
                 />
                 
@@ -41,7 +41,7 @@ const About: React.FC<AboutProps> = ({ language }) => {
                     </span>
                   </div>
                   <span className="text-zinc-300 text-xs sm:text-sm font-mono">
-                    {language === 'sl' ? '21 let • Kreator & Razvijalec' : '21 y/o • Creator & Developer'}
+                    {language === 'sl' ? '21 let • Keti Studios' : '21 y/o • Keti Studios'}
                   </span>
                 </div>
               </div>
@@ -49,8 +49,8 @@ const About: React.FC<AboutProps> = ({ language }) => {
              {/* Floating aesthetic badge with Logo */}
               <div className="absolute -top-5 -right-3 sm:-right-6 bg-zinc-900 border-2 border-neon-green p-3 sm:p-4 rounded-full w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center animate-float shadow-xl group">
                 <img
-                  src="keti_logo_.png"
-                  alt="Logo"
+                  src="keti_studios_logo.png"
+                  alt="Keti Studios"
                   className="w-full h-full object-contain p-1.5 hover:scale-110 transition-transform"
                 />
               </div>
@@ -63,7 +63,7 @@ const About: React.FC<AboutProps> = ({ language }) => {
               <div className="flex items-center gap-3 mb-2">
                 <span className="h-[2px] w-8 bg-neon-green inline-block"></span>
                 <span className="text-neon-green font-mono uppercase tracking-widest text-xs font-bold">
-                  {language === 'sl' ? 'Zgodba & Osebni CV' : 'Story & Personal CV'}
+                  {language === 'sl' ? 'Moja zgodba' : 'My story'}
                 </span>
               </div>
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter text-white">
@@ -95,10 +95,10 @@ const About: React.FC<AboutProps> = ({ language }) => {
             </Reveal>
 
             <Reveal direction="left" delay={450}>
-              <div className="bg-zinc-900/60 border-l-4 border-yellow-400 p-4 sm:p-5 rounded-r">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-mono font-bold text-yellow-400 uppercase tracking-widest">
-                    ★ {language === 'sl' ? 'Podjetniška Ambicija (KETI Brand)' : 'Entrepreneurial Ambition (KETI Brand)'}
+              <div className="bg-zinc-900/60 border-l-4 border-orange-500 p-4 sm:p-5 rounded-r">
+                <div className="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+                  <span className="text-xs font-mono font-bold text-orange-400 uppercase tracking-widest flex items-center gap-1.5">
+                    👕 {language === 'sl' ? 'DTF tisk na tekstil' : 'DTF printing on fabric'}
                   </span>
                 </div>
                 <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">

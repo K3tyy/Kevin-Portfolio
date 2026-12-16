@@ -7,6 +7,13 @@ interface ServicesProps {
   onSelectCategory?: (category: string) => void;
 }
 
+// Same colour per service everywhere: web, DTF, photo & video
+const accents = [
+  { text: 'text-neon-green', border: 'hover:border-neon-green', button: 'bg-neon-green' },
+  { text: 'text-orange-500', border: 'hover:border-orange-500', button: 'bg-orange-500' },
+  { text: 'text-cyan-400', border: 'hover:border-cyan-400', button: 'bg-cyan-400' },
+];
+
 const Services: React.FC<ServicesProps> = ({ language, onSelectCategory }) => {
   const t = translations[language].services;
 
@@ -53,91 +60,49 @@ const Services: React.FC<ServicesProps> = ({ language, onSelectCategory }) => {
           </div>
         </Reveal>
 
-        {/* 4 Pillars Grid */}
+        {/* Three services + a coming-soon slot */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {t.items.map((item, idx) => {
-            const isDream = item.isDream;
-            const accentBorder = isDream
-              ? 'hover:border-yellow-400 hover:shadow-[0_0_30px_rgba(250,204,21,0.15)]'
-              : idx === 0
-              ? 'hover:border-neon-green hover:shadow-[0_0_30px_rgba(204,255,0,0.15)]'
-              : idx === 1
-              ? 'hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)]'
-              : 'hover:border-neon-pink hover:shadow-[0_0_30px_rgba(255,0,255,0.15)]';
+            if (item.comingSoon) {
+              return (
+                <Reveal key={item.id} direction="up" delay={idx * 120} className="h-full">
+                  <div className="h-full min-h-[220px] border-2 border-dashed border-zinc-800 p-6 sm:p-8 rounded-sm flex flex-col items-center justify-center text-center">
+                    <h3 className="text-2xl sm:text-3xl font-black uppercase text-zinc-500 tracking-tight mb-2">{item.title}</h3>
+                    <p className="text-zinc-400 text-sm sm:text-base">{item.desc}</p>
+                  </div>
+                </Reveal>
+              );
+            }
 
-            const badgeColor = isDream
-              ? 'text-yellow-400 border-yellow-500/40 bg-yellow-950/20'
-              : idx === 0
-              ? 'text-neon-green border-neon-green/40 bg-neon-green/5'
-              : idx === 1
-              ? 'text-cyan-400 border-cyan-400/40 bg-cyan-950/20'
-              : 'text-neon-pink border-neon-pink/40 bg-pink-950/20';
-
-            // Distinct button colors per service
-            const buttonColorClass = idx === 0
-              ? 'bg-neon-green text-black hover:bg-white shadow-[0_0_15px_rgba(204,255,0,0.2)]'
-              : idx === 1
-              ? 'bg-cyan-400 text-black hover:bg-white shadow-[0_0_15px_rgba(34,211,238,0.2)]'
-              : idx === 2
-              ? 'bg-neon-pink text-white hover:bg-white hover:text-black shadow-[0_0_15px_rgba(255,0,255,0.2)]'
-              : 'bg-yellow-400 text-black hover:bg-white shadow-[0_0_15px_rgba(250,204,21,0.2)]';
-
+            const accent = accents[idx];
             return (
               <Reveal key={item.id} direction="up" delay={idx * 120} className="h-full">
-                <div className={`h-full p-6 sm:p-8 bg-zinc-900 border-2 border-zinc-800 transition-all duration-300 rounded-sm flex flex-col justify-between group ${accentBorder}`}>
-                  
+                <div className={`h-full bg-zinc-900 border-2 border-zinc-800 p-6 sm:p-8 rounded-sm flex flex-col justify-between transition-colors duration-300 ${accent.border}`}>
                   <div>
-                    {/* Top Meta Bar */}
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="font-mono text-2xl font-black text-zinc-500 group-hover:text-white transition-colors">
-                        {item.number}
-                      </span>
-                      <span className={`text-[10px] sm:text-xs font-mono font-bold px-2.5 py-1 border rounded uppercase tracking-wider ${badgeColor}`}>
-                        {item.tag}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mb-3">
-                      {item.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6">
-                      {item.desc}
-                    </p>
-
-                    {/* Highlights bullet list */}
+                    <span className={`block text-xs font-mono font-bold tracking-wider mb-4 ${accent.text}`}>{item.tag}</span>
+                    <h3 className="text-2xl sm:text-3xl font-black uppercase text-white tracking-tight mb-3">{item.title}</h3>
+                    <p className="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6">{item.desc}</p>
                     <ul className="space-y-2.5 mb-8">
-                      {item.highlights.map((h, i) => (
-                        <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-400">
-                          <span className={`font-bold mt-0.5 ${isDream ? 'text-yellow-400' : idx === 1 ? 'text-cyan-400' : idx === 2 ? 'text-neon-pink' : 'text-neon-green'}`}>
-                            {isDream ? '★' : '•'}
-                          </span>
+                      {item.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-2.5 text-sm text-zinc-400">
+                          <span className={`font-bold ${accent.text}`}>•</span>
                           <span>{h}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  {/* Action buttons (Colored & no duplicate middle inquiry button) */}
                   <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
                     <button
                       onClick={() => handleCategoryClick(item.categoryFilter)}
-                      className={`px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-sm transition-all flex items-center gap-2 ${buttonColorClass}`}
+                      className={`px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-sm transition-colors text-black hover:bg-white ${accent.button}`}
                     >
-                      <span>{item.ctaText}</span>
-                      <span>→</span>
+                      {item.ctaText} →
                     </button>
-
-                    <a
-                      href="#kontakt"
-                      className="text-xs font-mono text-zinc-400 hover:text-white underline underline-offset-4 py-1"
-                    >
-                      {language === 'sl' ? 'Povpraševanje' : 'Inquire'} ↗
+                    <a href="#kontakt" className="text-sm text-zinc-400 hover:text-white underline underline-offset-4 py-1">
+                      {t.viewPricing}
                     </a>
                   </div>
-
                 </div>
               </Reveal>
             );

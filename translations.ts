@@ -10,24 +10,14 @@ export interface Translations {
     hireMe: string;
   };
   hero: {
-    badge: string;
-    greeting: string;
-    name: string;
-    tagline1: string;
-    tagline2: string;
+    titleLead: string;
+    titleLines: string[];
     bio: string;
     exploreWork: string;
     contactMe: string;
-    stats: {
-      age: string;
-      ageLabel: string;
-      skillsCount: string;
-      skillsLabel: string;
-      approach: string;
-      approachLabel: string;
-      ambition: string;
-      ambitionLabel: string;
-    };
+    age: string;
+    ageLabel: string;
+    highlights: Array<{ title: string; label: string }>;
     status: string;
   };
   marquee: string;
@@ -47,7 +37,6 @@ export interface Translations {
   services: {
     title: string;
     subtitle: string;
-    viewProjects: string;
     viewPricing: string;
     items: Array<{
       id: string;
@@ -58,26 +47,31 @@ export interface Translations {
       highlights: string[];
       ctaText: string;
       categoryFilter: string;
-      isDream?: boolean;
+      comingSoon?: boolean;
     }>;
   };
   projects: {
     title: string;
     titleHighlight: string;
     subtitle: string;
-    instruction: string;
-    showAll: string;
-    reset: string;
     filters: {
       web: string;
-      photoVideo: string;
-      social: string;
       keti: string;
+      photoVideo: string;
     };
     comingSoonBadge: string;
-    inProgressBadge: string;
-    viewProject: string;
-    detailsLabel: string;
+    visitSite: string;
+    webPending: string;
+    dtfTitle: string;
+    dtfDesc: string;
+    dtfPending: string;
+    watchVideo: string;
+    chooseApp: string;
+    videoTitle: string;
+    videoDesc: string;
+    videoPending: string;
+    photosTitle: string;
+    photosPending: string;
   };
   pricing: {
     title: string;
@@ -106,15 +100,15 @@ export interface Translations {
       services: {
         web: string;
         photoVideo: string;
-        social: string;
         keti: string;
         other: string;
       };
       messageLabel: string;
       messagePlaceholder: string;
       submitBtn: string;
-      submittingBtn: string;
+      successTitle: string;
       successMsg: string;
+      backBtn: string;
     };
     socialsTitle: string;
     emailLabel: string;
@@ -129,145 +123,138 @@ export const translations: Record<Language, Translations> = {
   sl: {
     nav: {
       about: "O meni",
-      skills: "Storitve & CV",
+      skills: "Storitve",
       projects: "Primeri del",
       pricing: "Sodelovanje",
       contact: "Kontakt",
       hireMe: "Najemi me"
     },
     hero: {
-      badge: "KREATIVNOST • KODA • KAMERA • KETI",
-      greeting: "Živjo, sem",
-      name: "Kevin (KETI).",
-      tagline1: "Koda, kamera",
-      tagline2: "in preveč idej ob 2h zjutraj.",
-      bio: "21-letni razvijalec in vizualni kreativec. Izdelujem hitre, sodobne spletne strani in trgovine. Prav tako snemam fotografije in videe, ki jih nato montiram v orodjih CapCut in DaVinci Resolve, podprt z bogatimi izkušnjami z organsko rastjo družbenih omrežij.",
+      titleLead: "Tvoja ideja.",
+      titleLines: ["Na spletu.", "Na majici.", "Na videu."],
+      bio: "Sem Kevin in stojim za Keti Studios. Izdelujem spletne strani, tiskam na tekstil ter fotografiram in snemam. Ti prineseš idejo, jaz poskrbim, da jo ljudje vidijo.",
       exploreWork: "Poglej moje delo",
       contactMe: "Stopi v stik",
-      stats: {
-        age: "21",
-        ageLabel: "Let energije",
-        skillsCount: "Full Stack",
-        skillsLabel: "Splet & E-trgovine",
-        approach: "CapCut + DaVinci",
-        approachLabel: "Video Montaža",
-        ambition: "100%",
-        ambitionLabel: "Kakovost & Zagnanost"
-      },
-      status: "STATUS: Odprt za nove projekte & sodelovanja"
+      age: "21",
+      ageLabel: "Let energije",
+      highlights: [
+        { title: "Splet", label: "Od preprostih do zahtevnih strani" },
+        { title: "DTF tisk", label: "Na vse vrste tekstila" },
+        { title: "Foto & video", label: "Fotografiranje in snemanje" }
+      ],
+      status: "Odprt za nove projekte in sodelovanja"
     },
-    marquee: "SPLETNI RAZVOJ • FOTOGRAFIJA • VIDEO MONTAŽA • CAPCUT & DAVINCI RESOLVE • SOCIAL MEDIA MANAGEMENT • KETI BRAND • ",
+    marquee: "SPLETNE STRANI • DTF TISK NA TEKSTIL • FOTOGRAFIJA • VIDEOGRAFIJA • KETI STUDIOS • ",
     about: {
-      titlePrefix: "Kdo Sem &",
-      titleHighlight: "Življenjski CV",
+      titlePrefix: "Kdo",
+      titleHighlight: "sem?",
       titleSuffix: "",
-      p1: "Sem 21-letni kreativec, ki ga navdušuje ustvarjanje – od digitalnih strani do kadrov skozi objektiv kamere. Zanimanje za tehnologijo se je začelo že zgodaj, ko sem obiskoval srednjo računalniško šolo. Tam sem spoznal prve osnove spletnega razvoja, ki so me takoj pritegnile.",
-      p2: "Ker me je to področje resnično navdušilo, sem se začel spletnega razvoja učiti samostojno. Z ogromno radovednosti in prakse sem usvojil sodobna orodja, kot sta React in WordPress (WooCommerce), ter začel graditi hitre, unikatne strani.",
-      p3: "Hkrati me močno veseli vizualna produkcija. Znam fotografirati in snemati videoposnetke s pravo kamero ter jih profesionalno zmontirati v programih CapCut in DaVinci Resolve. Skozi vsak nov projekt nenehno širim svoje praktično znanje.",
-      p4: "Poleg tega imam že vrsto let bogate izkušnje z vodenjem in organsko rastjo družbenih omrežij ter oblikovanjem privlačnih grafik. V prihodnosti pa imam tudi podjetniško ambicijo ustvariti lastno blagovno znamko prigrizkov pod vzdevkom KETI (več o tem kmalu!).",
+      p1: "Sem Kevin, 21-letni ustvarjalec, prijatelji pa me kličejo Keti. Od tod tudi ime Keti Studios. Pod njim združujem tri stvari, ki jih najraje počnem: spletne strani, tisk na tekstil ter foto in video.",
+      p2: "Začelo se je na srednji računalniški šoli, kjer sem spoznal osnove spletnega razvoja. Naprej sem se učil sam. Danes izdelujem vse od preprostih predstavitvenih strani do zahtevnejših projektov in spletnih trgovin, v Reactu ali WordPressu.",
+      p3: "Fotografiral in snemal sem že prej, vedno s telefonom. Zdaj sem naredil korak naprej in kupil pravo kamero. Na tem področju sem še na začetku in se z vsakim snemanjem učim.",
+      p4: "Tiskam s tehnologijo DTF, ki deluje na vseh vrstah tekstila: majicah, puloverjih, kapah, torbah in delovnih oblačilih. Lahko je en sam unikaten kos ali serija za celo ekipo.",
       factsTitle: "Hitra dejstva:",
       facts: [
-        "Izobrazba: Srednja računalniška šola + samoučenje spletnega razvoja",
-        "Video orodja: Znanje CapCuta in DaVinci Resolva",
-        "Foto & Video: Snemanje posnetkov in fotografiranje s kamero",
-        "Ambicija: Ustanoviti lastno blagovno znamko KETI (Coming Soon)"
+        "Srednja računalniška šola, naprej samouk",
+        "Spletne strani v Reactu in WordPressu",
+        "DTF tisk na vse vrste tekstila",
+        "Foto in video, zdaj s pravo kamero"
       ],
-      statusBadge: "21 LET • KREATIVEC & RAZVIJALEC",
-      nicknameLabel: "VZDEVEK: KETI"
+      statusBadge: "21 LET • KETI STUDIOS",
+      nicknameLabel: "KETI"
     },
     services: {
       title: "Kaj Počnem &",
-      subtitle: "Veščine, za katere me lahko najameš, ali projekti, kjer lahko združiva moči.",
-      viewProjects: "Poglej primere",
+      subtitle: "Tri stvari, ki jih delam za stranke. Četrta je na poti.",
       viewPricing: "Povpraševanje",
       items: [
         {
           id: "web-dev",
           number: "01",
-          title: "Izdelava Spletnih Strani",
-          tag: "REACT • WOOCOMMERCE • CUSTOM",
-          desc: "Izdelava kakovostnih in hitrih spletnih strani ter trgovin. Od udarnih pristajalnih strani do obsežnih poslovnih spletnih mest.",
+          title: "Spletne strani",
+          tag: "REACT • WORDPRESS • PO MERI",
+          desc: "Od preproste predstavitvene strani do zahtevnejšega projekta ali spletne trgovine. Poveš mi, kaj potrebuješ, in naredim stran, ki ustreza temu.",
           highlights: [
-            "Hitre enostranske ali večstranske spletne strani",
-            "Spletne trgovine z WooCommerce sistemom in preprostim urejanjem",
-            "100% prilagoditev za telefone, tablice in računalnike",
-            "Optimizacija za iskalnike (SEO) in sodoben vizualni izgled"
+            "Enostranske in večstranske spletne strani",
+            "Spletne trgovine z WooCommerce",
+            "Prilagojeno za telefon, tablico in računalnik",
+            "Urejene osnove za iskalnike (SEO)"
           ],
-          ctaText: "Poglej primere spletnih strani",
+          ctaText: "Poglej spletne strani",
           categoryFilter: "web"
         },
         {
-          id: "photo-video",
+          id: "dtf-print",
           number: "02",
-          title: "Fotografija & Videografija",
-          tag: "KAMERA • SHOOTINGI • KREATIVNO",
-          desc: "Vizualno ustvarjanje s pravo kamero. Snemanje fotografij ter kratkih in daljših videov – pripravljen na portrete, izdelke in promocijske posnetke.",
+          title: "DTF tisk",
+          tag: "TISK NA VSE VRSTE TEKSTILA",
+          desc: "Tvoj motiv, logotip ali napis na poljubnem tekstilu. Za posameznike, ekipe in podjetja.",
           highlights: [
-            "Fotografiranje izdelkov, ambienta in portretov",
-            "Snemanje promocijskih videov (kratki in daljši formati)",
-            "Filmski pristop z delom na terenu",
-            "Pripravljen prostor za primere & prihajajoče shootinge"
+            "Majice, puloverji, kape, torbe in delovna oblačila",
+            "Večbarvni motivi brez omejitve barv",
+            "Od enega samega kosa do večje serije",
+            "Pošlješ motiv ali ga pripraviva skupaj"
           ],
-          ctaText: "Poglej foto/video okvirje",
+          ctaText: "Poglej tisk",
+          categoryFilter: "keti"
+        },
+        {
+          id: "photo-video",
+          number: "03",
+          title: "Foto & video",
+          tag: "FOTOGRAFIJA • VIDEOGRAFIJA",
+          desc: "Po letih snemanja s telefonom zdaj delam s pravo kamero. Področje je pri meni novo, zato je to dobra priložnost za prva sodelovanja.",
+          highlights: [
+            "Fotografije izdelkov, ljudi in prostorov",
+            "Kratki videi za družbena omrežja",
+            "Daljši posnetki in predstavitve",
+            "Montaža v DaVinci Resolvu in CapCutu"
+          ],
+          ctaText: "Poglej video",
           categoryFilter: "photo"
         },
         {
-          id: "social-media",
-          number: "03",
-          title: "Social Media",
-          tag: "VODENJE • CAPCUT • DAVINCI RESOLVE",
-          desc: "Vodenje profilov na družbenih omrežjih, oblikovanje grafik za objave ter dinamična video montaža v programih CapCut in DaVinci Resolve.",
-          highlights: [
-            "Bogate izkušnje z vodenjem računov in organsko rastjo",
-            "Montaža videov v CapCutu in DaVinci Resolvu",
-            "Oblikovanje udarnih grafik in posterjev za objave",
-            "Strategija za privlačno predstavitev znamke"
-          ],
-          ctaText: "Znamke, s katerimi sodelujem",
-          categoryFilter: "social"
-        },
-        {
-          id: "keti-brand",
+          id: "coming-soon",
           number: "04",
-          title: "KETI Snack Brand (Podjetniška Vizija)",
-          tag: "BLAGOVNA ZNAMKA • COMING SOON",
-          desc: "Moj dolgoročni podjetniški projekt pod vzdevkom KETI. Pripravljam povsem novo izkušnjo prigrizkov. Vse podrobnosti prihajajo kmalu!",
-          highlights: [
-            "Razvoj lastne znamke prigrizkov pod vzdevkom KETI",
-            "Inovativna kulinarična ideja z gourmet recepturo",
-            "Konceptualni razvoj in priprava identitete",
-            "Coming Soon – skrivnost razkrita ob pravem času"
-          ],
-          ctaText: "Poglej KETI teaser",
-          categoryFilter: "keti",
-          isDream: true
+          title: "Kmalu",
+          tag: "COMING SOON",
+          desc: "Nekaj novega je na poti.",
+          highlights: [],
+          ctaText: "",
+          categoryFilter: "",
+          comingSoon: true
         }
       ]
     },
     projects: {
       title: "Pregled &",
       titleHighlight: "Primeri Del.",
-      subtitle: "Izberi področje spodaj za ogled projektov, referenc in prihajajočih ustvarjalnih prostorov.",
-      instruction: "Klikni na kategorijo za prikaz projektov:",
-      showAll: "Prikaži vse projekte",
-      reset: "Skrij projekte",
+      subtitle: "Izberi področje in si oglej, kaj sem naredil.",
       filters: {
-        web: "💻 Spletne Strani",
-        photoVideo: "📸 Foto & Video",
-        social: "🏢 Znamke & Social Media",
-        keti: "🧀 KETI Snack Brand"
+        web: "Spletne strani",
+        keti: "DTF tisk",
+        photoVideo: "Foto & video"
       },
-      comingSoonBadge: "COMING SOON",
-      inProgressBadge: "V TEKU",
-      viewProject: "Ogled podrobnosti",
-      detailsLabel: "Kategorija"
+      comingSoonBadge: "Kmalu",
+      visitSite: "Obišči stran",
+      webPending: "Spletne strani, ki sem jih izdelal, bodo kmalu objavljene tukaj.",
+      dtfTitle: "DTF tisk v praksi",
+      dtfDesc: "Klikni na video in izberi Instagram ali TikTok.",
+      dtfPending: "Video tiska bo kmalu objavljen tukaj.",
+      watchVideo: "Poglej video",
+      chooseApp: "Kje želiš gledati?",
+      videoTitle: "Video",
+      videoDesc: "Posneto in zmontirano v Keti Studios.",
+      videoPending: "Video bo kmalu objavljen tukaj.",
+      photosTitle: "Fotografije",
+      photosPending: "Prve fotografije s kamero pridejo kmalu."
     },
     pricing: {
       title: "Sodelovanje &",
       titleHighlight: "Investicija.",
       subtitle: "Kakovostno, cenovno dostopno in po meri tvojih potreb.",
       introTitle: "Kako sodelujemo?",
-      introText: "Za vsako od svojih veščin – ne glede na to, ali gre za izdelavo spletne strani, video montažo, fotografiranje ali vodenje družbenih omrežij – ponujam visoko kakovostno in cenovno dostopno izvedbo. Ker je vsak projekt specifičen, me preprosto kontaktiraj na družbenih omrežjih ali preko maila, da se sproščeno pogovoriva o tvoji ideji in skupaj dorečeva najboljšo rešitev.",
+      introText: "Vsak projekt je drugačen, zato nimam fiksnega cenika. Piši mi po mailu ali na družbenih omrežjih, poveš mi, kaj potrebuješ, in pripravim ti ponudbo. To velja za spletne strani, DTF tisk ter foto in video.",
       cards: [
         {
           title: "Po Meri Tvojih Ciljev",
@@ -286,7 +273,7 @@ export const translations: Record<Language, Translations> = {
         },
         {
           title: "Vse na Enem Mestu",
-          desc: "Združitev spletnega razvoja, vizualnih posnetkov in social media znanja.",
+          desc: "Spletna stran, tisk na tekstil ter foto in video pri isti osebi.",
           perk: "Celostna izvedba"
         }
       ],
@@ -296,7 +283,7 @@ export const translations: Record<Language, Translations> = {
     contact: {
       title: "Narediva Nekaj",
       titleHighlight: "Norega.",
-      subtitle: "Imaš idejo za novo spletno stran, potrebuješ video ali fotografije, želiš dvigniti svoja družbena omrežja ali te zanima sodelovanje? Piši mi!",
+      subtitle: "Potrebuješ spletno stran, tisk na tekstil ali foto in video? Piši mi!",
       form: {
         nameLabel: "01. Tvoje Ime / Podjetje",
         namePlaceholder: "Janez Novak",
@@ -306,166 +293,159 @@ export const translations: Record<Language, Translations> = {
         services: {
           web: "Izdelava spletne strani / trgovine",
           photoVideo: "Fotografija & Videografija",
-          social: "Social Media vodenje & Video montaža",
-          keti: "KETI Snack Brand sodelovanje",
+          keti: "DTF tisk na tekstil",
           other: "Nekaj drugega / Samo klepet"
         },
         messageLabel: "04. Opiši svojo idejo ali vprašanje",
-        messagePlaceholder: "Rabil bi spletno stran / pomoč pri videu / fotografiranje / sodelovanje...",
+        messagePlaceholder: "Rabil bi spletno stran / tisk na majice / fotografiranje ali video...",
         submitBtn: "POŠLJI SPOROČILO",
-        submittingBtn: "POŠILJAM...",
-        successMsg: "Hvala za sporočilo! Oglasim se kmalu."
+        successTitle: "Sporočilo je pripravljeno",
+        successMsg: "Odpreti bi se moral tvoj e-poštni program s pripravljenim sporočilom. Tam samo še klikni Pošlji. Če se ni odprl, mi piši neposredno na:",
+        backBtn: "Nazaj na obrazec"
       },
       socialsTitle: "Direkten stik & družbena omrežja",
       emailLabel: "Email naslov"
     },
     footer: {
-      builtWith: "Zgrajeno s kodo, kamero in čisto motivacijo.",
+      builtWith: "Keti Studios",
       allRightsReserved: "Vse pravice pridržane."
     }
   },
   en: {
     nav: {
       about: "About Me",
-      skills: "Services & CV",
+      skills: "Services",
       projects: "Showcase",
       pricing: "Collaboration",
       contact: "Contact",
       hireMe: "Hire Me"
     },
     hero: {
-      badge: "CREATIVITY • CODE • CAMERA • KETI",
-      greeting: "Hey, I'm",
-      name: "Kevin (KETI).",
-      tagline1: "Code, camera",
-      tagline2: "and way too many ideas at 2 AM.",
-      bio: "21-year-old developer & visual creator. I build fast, modern websites and online stores. I also shoot photos and videos, and edit them in both CapCut and DaVinci Resolve, backed by extensive experience in growing organic social media accounts.",
-      exploreWork: "Explore My Work",
-      contactMe: "Get In Touch",
-      stats: {
-        age: "21",
-        ageLabel: "Years of energy",
-        skillsCount: "Full Stack",
-        skillsLabel: "Web & E-Commerce",
-        approach: "CapCut + DaVinci",
-        approachLabel: "Video Editing",
-        ambition: "100%",
-        ambitionLabel: "Quality & Drive"
-      },
-      status: "STATUS: Open for projects & collaborations"
-    },
-    marquee: "WEB DEVELOPMENT • PHOTOGRAPHY • VIDEO EDITING • CAPCUT & DAVINCI RESOLVE • SOCIAL MEDIA MANAGEMENT • KETI BRAND • ",
-    about: {
-      titlePrefix: "Who I Am &",
-      titleHighlight: "Life CV",
-      titleSuffix: "",
-      p1: "I'm a 21-year-old creator passionate about bringing bold ideas to life—from digital web applications to capturing visuals through a lens. My fascination with technology began when I attended a high school for computer science, where I was introduced to the fundamentals of web development and instantly fell in love with it.",
-      p2: "Because I was genuinely excited by it, I started teaching myself web development outside of school. With intense curiosity and hands-on practice, I mastered modern frameworks like React and WordPress (WooCommerce) to build fast, responsive, and custom sites.",
-      p3: "At the same time, visual storytelling is a huge part of my life. I know how to shoot photos and videos, and edit them professionally in both CapCut and DaVinci Resolve. With each new project, I continuously expand my hands-on creative experience.",
-      p4: "In addition, I have substantial experience managing social media accounts, growing profiles organically, and designing eye-catching content. Looking ahead, I also harbor an ambitious entrepreneurial goal to build my own snack brand under my nickname KETI (more on that coming soon!).",
-      factsTitle: "Quick Facts:",
-      facts: [
-        "Education: Computer science high school + self-taught web developer",
-        "Video Stack: Proficient in both CapCut and DaVinci Resolve",
-        "Photo & Video: Shooting photos and videos with camera gear",
-        "Ambition: Launching my own snack brand KETI (Coming Soon)"
+      titleLead: "Your idea.",
+      titleLines: ["On the web.", "On a shirt.", "On video."],
+      bio: "I'm Kevin, the person behind Keti Studios. I build websites, print on fabric, and shoot photos and video. You bring the idea, I make sure people see it.",
+      exploreWork: "See my work",
+      contactMe: "Get in touch",
+      age: "21",
+      ageLabel: "Years of energy",
+      highlights: [
+        { title: "Websites", label: "From simple to complex" },
+        { title: "DTF print", label: "On any fabric" },
+        { title: "Photo & video", label: "Photography and filming" }
       ],
-      statusBadge: "21 Y/O • CREATOR & DEVELOPER",
-      nicknameLabel: "NICKNAME: KETI"
+      status: "Open for new projects and collaborations"
+    },
+    marquee: "WEBSITES • DTF PRINTING ON ANY FABRIC • PHOTOGRAPHY • VIDEOGRAPHY • KETI STUDIOS • ",
+    about: {
+      titlePrefix: "Who",
+      titleHighlight: "am I?",
+      titleSuffix: "",
+      p1: "I'm Kevin, a 21-year-old creator. My friends call me Keti, which is where the name Keti Studios comes from. It brings together the three things I like doing most: websites, printing on fabric, and photo and video.",
+      p2: "It started at a computer science high school, where I learned the basics of web development. From there I taught myself. Today I build everything from simple presentation sites to more complex projects and online stores, in React or WordPress.",
+      p3: "I've been taking photos and recording for a while, always on my phone. Now I've taken the next step and bought a real camera. I'm still at the beginning here and learning with every shoot.",
+      p4: "I print with DTF, which works on any fabric: t-shirts, hoodies, caps, bags and workwear. It can be a single one-off piece or a batch for a whole team.",
+      factsTitle: "Quick facts:",
+      facts: [
+        "Computer science high school, self-taught since",
+        "Websites in React and WordPress",
+        "DTF printing on any fabric",
+        "Photo and video, now with a real camera"
+      ],
+      statusBadge: "21 Y/O • KETI STUDIOS",
+      nicknameLabel: "KETI"
     },
     services: {
       title: "What I Do &",
-      subtitle: "Creative skills you can hire me for, or ventures where we can collaborate.",
-      viewProjects: "View Examples",
+      subtitle: "Three things I do for clients. A fourth is on the way.",
       viewPricing: "Inquire",
       items: [
         {
           id: "web-dev",
           number: "01",
-          title: "Web Development",
-          tag: "REACT • WOOCOMMERCE • CUSTOM",
-          desc: "Building high-performance, custom websites and online stores. From punchy landing pages to full-scale business websites.",
+          title: "Websites",
+          tag: "REACT • WORDPRESS • CUSTOM",
+          desc: "From a simple presentation page to a more complex project or online store. Tell me what you need and I'll build a site that fits.",
           highlights: [
-            "Lightning-fast landing & multi-page websites",
-            "E-commerce stores powered by WooCommerce with easy self-management",
-            "100% responsive across phones, tablets, and desktops",
-            "SEO optimization and fresh, modern aesthetic design"
+            "One-page and multi-page websites",
+            "Online stores with WooCommerce",
+            "Works on phone, tablet and desktop",
+            "Search engine (SEO) basics in place"
           ],
-          ctaText: "View web examples",
+          ctaText: "See websites",
           categoryFilter: "web"
         },
         {
-          id: "photo-video",
+          id: "dtf-print",
           number: "02",
-          title: "Photography & Videography",
-          tag: "CAMERA • SHOOTS • VISUAL STORYTELLING",
-          desc: "Visual storytelling through dedicated camera gear. Shooting photos and videos (short-form and long-form)—ready for portraits, products, and creative shoots.",
+          title: "DTF printing",
+          tag: "PRINT ON ANY FABRIC",
+          desc: "Your design, logo or text on any fabric. For individuals, teams and businesses.",
           highlights: [
-            "Product, ambient, and lifestyle photography",
-            "Shooting compelling promotional videos (short & long-form)",
-            "On-location filming with camera setup",
-            "Showcase frames ready for upcoming productions"
+            "T-shirts, hoodies, caps, bags and workwear",
+            "Full-color designs with no color limit",
+            "From a single piece to larger batches",
+            "Send your design or we prepare it together"
           ],
-          ctaText: "View photo/video frames",
+          ctaText: "See the prints",
+          categoryFilter: "keti"
+        },
+        {
+          id: "photo-video",
+          number: "03",
+          title: "Photo & video",
+          tag: "PHOTOGRAPHY • VIDEOGRAPHY",
+          desc: "After years of shooting on my phone, I now work with a real camera. This is a new field for me, so it's a good time for first collaborations.",
+          highlights: [
+            "Photos of products, people and spaces",
+            "Short videos for social media",
+            "Longer videos and presentations",
+            "Editing in DaVinci Resolve and CapCut"
+          ],
+          ctaText: "See the video",
           categoryFilter: "photo"
         },
         {
-          id: "social-media",
-          number: "03",
-          title: "Social Media",
-          tag: "MANAGEMENT • CAPCUT • DAVINCI RESOLVE",
-          desc: "Social media account management, graphic design for posts, and dynamic video editing in both CapCut and DaVinci Resolve.",
-          highlights: [
-            "Extensive experience in growing accounts organically",
-            "Editing in both CapCut and DaVinci Resolve",
-            "High-impact graphic design & posters for social feeds",
-            "Cohesive visual branding strategies"
-          ],
-          ctaText: "Brands I work with",
-          categoryFilter: "social"
-        },
-        {
-          id: "keti-brand",
+          id: "coming-soon",
           number: "04",
-          title: "KETI Snack Brand (Entrepreneurial Vision)",
-          tag: "BRAND VENTURE • COMING SOON",
-          desc: "My long-term venture under my nickname KETI. A brand new snacking experience. Full details coming soon!",
-          highlights: [
-            "Developing an original snack brand under the nickname KETI",
-            "Unique culinary concept with artisanal flavors",
-            "Early concept development & brand packaging design",
-            "Coming Soon – details unveiled at the right moment"
-          ],
-          ctaText: "View KETI teaser",
-          categoryFilter: "keti",
-          isDream: true
+          title: "Coming soon",
+          tag: "COMING SOON",
+          desc: "Something new is on the way.",
+          highlights: [],
+          ctaText: "",
+          categoryFilter: "",
+          comingSoon: true
         }
       ]
     },
     projects: {
       title: "Showcase &",
       titleHighlight: "Portfolio.",
-      subtitle: "Choose a category below to explore projects, references, and upcoming work spaces.",
-      instruction: "Click a category to reveal projects:",
-      showAll: "Show All Projects",
-      reset: "Hide Projects",
+      subtitle: "Pick a category and see what I have made.",
       filters: {
-        web: "💻 Websites",
-        photoVideo: "📸 Photo & Video",
-        social: "🏢 Brands & Social Media",
-        keti: "🧀 KETI Snack Brand"
+        web: "Websites",
+        keti: "DTF printing",
+        photoVideo: "Photo & video"
       },
-      comingSoonBadge: "COMING SOON",
-      inProgressBadge: "IN PROGRESS",
-      viewProject: "View Details",
-      detailsLabel: "Category"
+      comingSoonBadge: "Coming soon",
+      visitSite: "Visit site",
+      webPending: "The websites I've built will be published here soon.",
+      dtfTitle: "DTF printing in action",
+      dtfDesc: "Click a video and choose Instagram or TikTok.",
+      dtfPending: "The printing video will be published here soon.",
+      watchVideo: "Watch video",
+      chooseApp: "Where do you want to watch?",
+      videoTitle: "Video",
+      videoDesc: "Filmed and edited at Keti Studios.",
+      videoPending: "The video will be published here soon.",
+      photosTitle: "Photos",
+      photosPending: "The first photos from the new camera are coming soon."
     },
     pricing: {
       title: "Collaboration &",
       titleHighlight: "Investment.",
       subtitle: "Quality, affordable work tailored to your specific project needs.",
       introTitle: "How We Work Together",
-      introText: "For each and every skill I have—whether it's web development, video editing, photography, or social media management—I deliver quality, affordable work tailored to your scope. Because every project is unique, simply reach out to me on social media or by email. Let's talk about your idea and figure out the best plan together.",
+      introText: "Every project is different, so I do not have a fixed price list. Message me by email or on social media, tell me what you need, and I will prepare a quote. That goes for websites, DTF printing, and photo and video.",
       cards: [
         {
           title: "Tailored to Your Goals",
@@ -484,7 +464,7 @@ export const translations: Record<Language, Translations> = {
         },
         {
           title: "All Under One Roof",
-          desc: "Combining web development, visual camera work, and organic social media know-how.",
+          desc: "Website, fabric printing, and photo and video from the same person.",
           perk: "Full creative stack"
         }
       ],
@@ -494,7 +474,7 @@ export const translations: Record<Language, Translations> = {
     contact: {
       title: "Let's Build Something",
       titleHighlight: "Crazy.",
-      subtitle: "Got an idea for a website, need video or photo work, want to grow your social media, or curious about collaborating? Hit me up!",
+      subtitle: "Need a website, printing on fabric, or photo and video? Hit me up!",
       form: {
         nameLabel: "01. Your Name / Company",
         namePlaceholder: "John Doe",
@@ -504,22 +484,27 @@ export const translations: Record<Language, Translations> = {
         services: {
           web: "Website or Online Store",
           photoVideo: "Photography & Videography",
-          social: "Social Media Management & Video Editing",
-          keti: "KETI Snack Brand Collaboration",
+          keti: "DTF printing on fabric",
           other: "Something else / Just saying hi"
         },
         messageLabel: "04. Describe your vision or question",
-        messagePlaceholder: "I'm looking for a website / video & photo support / interested in collaborating...",
+        messagePlaceholder: "I'm looking for a website / printed t-shirts / photos or video...",
         submitBtn: "SEND MESSAGE",
-        submittingBtn: "SENDING...",
-        successMsg: "Thanks for reaching out! I will get back to you shortly."
+        successTitle: "Your message is ready",
+        successMsg: "Your email app should have opened with the message filled in. Just press Send there. If it didn't open, email me directly at:",
+        backBtn: "Back to the form"
       },
       socialsTitle: "Direct Contact & Social Media",
       emailLabel: "Email address"
     },
     footer: {
-      builtWith: "Crafted with code, camera & pure motivation.",
+      builtWith: "Keti Studios",
       allRightsReserved: "All rights reserved."
     }
   }
 };
+
+export function getTranslation(lang?: string | null): Translations {
+  if (lang === 'en') return translations.en;
+  return translations.sl;
+}

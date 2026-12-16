@@ -1,5 +1,6 @@
 import React from 'react';
 import { Language, translations } from '../translations';
+import { CONTACT_EMAIL, SOCIALS } from '../siteConfig';
 
 interface FooterProps {
   language: Language;
@@ -18,9 +19,9 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
           <div className="flex flex-col">
         <a href="#" className="flex items-center group">
           <img
-             src="keti_logo_.png" /* <-- TUKAJ VSTAVI POT ALI URL DO SVOJEGA LOGOTIPA (npr. /logo.png ali spletno povezavo) */
-             alt="Logo"
-             className="h-9 sm:h-11 w-auto object-contain hover:scale-105 transition-transform"
+             src="keti_studios_logo.png"
+             alt="Keti Studios"
+             className="h-11 sm:h-14 w-auto object-contain hover:scale-105 transition-transform"
           />
         </a>
           </div>
@@ -35,7 +36,7 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
           
           {/* TikTok */}
           <a 
-            href="https://tiktok.com" 
+            href={SOCIALS.tiktok} 
             target="_blank" 
             rel="noopener noreferrer" 
             className="hover:text-white transition-all flex items-center gap-1.5 group p-1.5 rounded hover:scale-105 hover:shadow-[2px_2px_0px_#ff004f,-2px_-2px_0px_#00f2fe]"
@@ -48,7 +49,7 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
 
           {/* Instagram */}
           <a 
-            href="https://instagram.com" 
+            href={SOCIALS.instagram} 
             target="_blank" 
             rel="noopener noreferrer" 
             className="hover:text-white transition-all flex items-center gap-1.5 p-1.5 rounded hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:scale-105 hover:shadow-[0_0_15px_rgba(220,39,67,0.7)]"
@@ -62,7 +63,7 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
 
           {/* Facebook */}
           <a 
-            href="https://facebook.com" 
+            href={SOCIALS.facebook} 
             target="_blank" 
             rel="noopener noreferrer" 
             className="hover:text-white transition-all flex items-center gap-1.5 p-1.5 rounded hover:bg-[#1877F2] hover:scale-105 hover:shadow-[0_0_15px_rgba(24,119,242,0.7)]"
@@ -73,12 +74,14 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
             <span>Facebook</span>
           </a>
 
-          {/* Email */}
+          {/* Professional Email */}
           <a 
-            href="mailto:kevinkralj44@gmail.com" 
-            className="hover:text-neon-green transition-colors flex items-center gap-1 p-1.5"
+            href={`mailto:${CONTACT_EMAIL}`} 
+            className="hover:text-neon-green transition-colors flex items-center gap-1.5 p-1.5"
+            title={CONTACT_EMAIL}
           >
-            <span>Email</span>
+            <span className="text-zinc-500 group-hover:text-neon-green">@</span>
+            <span className="normal-case">{CONTACT_EMAIL}</span>
           </a>
 
         </div>

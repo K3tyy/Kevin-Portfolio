@@ -15,7 +15,7 @@ import { Language, translations } from './translations';
 
 function App() {
   const [language, setLanguage] = useState<Language>('sl');
-  const [activeProjectFilter, setActiveProjectFilter] = useState<string>('none');
+  const [activeProjectFilter, setActiveProjectFilter] = useState<string>('web');
 
   const marqueeText = translations[language].marquee;
 
@@ -41,16 +41,16 @@ function App() {
         {/* Dynamic Infinite Marquee */}
         <Marquee text={marqueeText} />
 
-        {/* About & Life CV Story (100k+ followers, 20yo, DaVinci, Camera, KETI) */}
+        {/* About */}
         <About language={language} />
 
-        {/* Services & Skills (Web Dev, Photo/Video, Social Media 100k+, KETI Brand) */}
+        {/* Services */}
         <Services 
           language={language} 
           onSelectCategory={handleSelectCategory}
         />
 
-        {/* Projects & Showcase (5 categories with camera frames & teasers) */}
+        {/* Projects & Showcase */}
         <Projects 
           language={language} 
           activeFilter={activeProjectFilter}

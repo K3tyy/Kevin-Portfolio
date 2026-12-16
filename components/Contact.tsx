@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import Reveal from './Reveal';
 import { Language, translations } from '../translations';
+import { CONTACT_EMAIL, SOCIALS } from '../siteConfig';
 
 interface ContactProps {
   language: Language;
 }
 
 const Contact: React.FC<ContactProps> = ({ language }) => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    service: 'web',
+    service: 'keti',
     message: ''
   });
 
@@ -20,17 +20,12 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate sending form message
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        setFormData({ name: '', email: '', service: 'web', message: '' });
-      }, 5000);
-    }, 1200);
+    const services = t.form.services as Record<string, string>;
+    const subject = `${services[formData.service]} - ${formData.name}`;
+    const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+    // No backend: hand the message to the visitor's own email app.
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSubmitted(true);
   };
 
   return (
@@ -68,20 +63,20 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
           <Reveal direction="right" delay={250}>
             <div className="flex flex-col gap-6 font-mono">
               
-              {/* Email direct link */}
-              <div className="flex flex-col gap-1">
+              {/* Professional Email direct link */}
+              <div className="flex flex-col gap-1.5">
                 <span className="text-xs uppercase text-zinc-500 font-bold tracking-wider">
                   {t.emailLabel}
                 </span>
                 <a 
-                  href="mailto:kevinkralj44@gmail.com" 
-                  className="text-white hover:text-neon-green transition-colors flex items-center gap-3 group text-base sm:text-lg"
+                  href={`mailto:${CONTACT_EMAIL}`} 
+                  className="text-white hover:text-neon-green transition-colors flex items-center gap-3.5 group text-base sm:text-lg"
                 >
-                  <span className="w-9 h-9 border border-zinc-700 rounded-full flex items-center justify-center group-hover:border-neon-green transition-colors font-bold text-xs">
+                  <span className="w-9 h-9 border border-zinc-700 bg-zinc-900 rounded-full flex items-center justify-center group-hover:border-neon-green transition-colors font-bold text-xs">
                     @
                   </span>
                   <span className="underline underline-offset-4 decoration-zinc-700 group-hover:decoration-neon-green break-all">
-                    kevinkralj44@gmail.com
+                    {CONTACT_EMAIL}
                   </span>
                 </a>
               </div>
@@ -96,7 +91,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   
                   {/* TikTok with matching default styling and iconic authentic dual-glow on hover */}
                   <a 
-                    href="https://tiktok.com" 
+                    href={SOCIALS.tiktok} 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="h-11 px-4 bg-zinc-900 border border-zinc-700 hover:bg-black hover:border-[#00f2fe] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 rounded transition-all duration-300 hover:scale-105 hover:shadow-[3px_3px_0px_#ff004f,-3px_-3px_0px_#00f2fe]"
@@ -109,7 +104,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
 
                   {/* Instagram with vibrant gradient & glow on hover */}
                   <a 
-                    href="https://instagram.com" 
+                    href={SOCIALS.instagram} 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="h-11 px-4 bg-zinc-900 border border-zinc-700 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:border-transparent text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 rounded transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(220,39,67,0.7)]"
@@ -123,7 +118,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
 
                   {/* Facebook with vibrant brand blue & glow on hover */}
                   <a 
-                    href="https://facebook.com" 
+                    href={SOCIALS.facebook} 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="h-11 px-4 bg-zinc-900 border border-zinc-700 hover:bg-[#1877F2] hover:border-[#1877F2] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 rounded transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(24,119,242,0.7)]"
@@ -155,11 +150,19 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   ✓
                 </span>
                 <h3 className="text-2xl font-black uppercase text-white">
-                  {language === 'sl' ? 'Sporočilo prejeto!' : 'Message Received!'}
+                  {t.form.successTitle}
                 </h3>
                 <p className="text-zinc-300 max-w-sm font-mono text-sm">
-                  {t.form.successMsg}
+                  {t.form.successMsg}{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-neon-green underline underline-offset-4">{CONTACT_EMAIL}</a>
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="text-xs font-mono text-zinc-400 hover:text-white underline underline-offset-4 py-2"
+                >
+                  {t.form.backBtn}
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-6 relative z-10">
@@ -207,10 +210,9 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     className="w-full bg-zinc-950 border border-zinc-800 focus:border-neon-green p-3.5 text-white text-base rounded-sm focus:outline-none transition-colors font-mono cursor-pointer"
                   >
+                    <option value="keti">👕 {t.form.services.keti}</option>
                     <option value="web">💻 {t.form.services.web}</option>
                     <option value="photoVideo">📸 {t.form.services.photoVideo}</option>
-                    <option value="social">📱 {t.form.services.social}</option>
-                    <option value="keti">🧀 {t.form.services.keti}</option>
                     <option value="other">💬 {t.form.services.other}</option>
                   </select>
                 </div>
@@ -234,14 +236,9 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                 {/* Submit button */}
                 <button 
                   type="submit" 
-                  disabled={isSubmitting}
-                  className={`mt-2 py-4 px-8 font-black uppercase tracking-widest text-sm sm:text-base transition-all duration-300 border-2 rounded-sm ${
-                    isSubmitting 
-                      ? 'bg-zinc-800 text-zinc-500 border-zinc-800 cursor-not-allowed' 
-                      : 'bg-neon-green text-black border-neon-green hover:bg-white hover:border-white shadow-[0_0_20px_rgba(204,255,0,0.25)]'
-                  }`}
+                  className={`mt-2 py-4 px-8 font-black uppercase tracking-widest text-sm sm:text-base transition-all duration-300 border-2 rounded-sm bg-neon-green text-black border-neon-green hover:bg-white hover:border-white shadow-[0_0_20px_rgba(204,255,0,0.25)]`}
                 >
-                  {isSubmitting ? t.form.submittingBtn : t.form.submitBtn}
+                  {t.form.submitBtn}
                 </button>
               </form>
             )}

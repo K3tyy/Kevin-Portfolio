@@ -35,9 +35,9 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
           <div className="flex flex-col">
         <a href="#" className="flex items-center group">
           <img
-             src="keti_logo_.png" /* <-- TUKAJ VSTAVI POT ALI URL DO SVOJEGA LOGOTIPA (npr. /logo.png ali spletno povezavo) */
-             alt="Logo"
-             className="h-9 sm:h-11 w-auto object-contain hover:scale-105 transition-transform"
+             src="keti_studios_logo.png"
+             alt="Keti Studios"
+             className="h-11 sm:h-14 w-auto object-contain hover:scale-105 transition-transform"
           />
         </a>
           </div>
