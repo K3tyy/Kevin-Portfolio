@@ -49,7 +49,7 @@ const About: React.FC<AboutProps> = ({ language }) => {
              {/* Floating aesthetic badge with Logo */}
               <div className="absolute -top-5 -right-3 sm:-right-6 bg-zinc-900 border-2 border-neon-green p-3 sm:p-4 rounded-full w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center animate-float shadow-xl group">
                 <img
-                  src="keti_studios_logo.png"
+                  src="keti_chameleon_logo.png"
                   alt="Keti Studios"
                   className="w-full h-full object-contain p-1.5 hover:scale-110 transition-transform"
                 />
