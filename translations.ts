@@ -47,7 +47,6 @@ export interface Translations {
       highlights: string[];
       ctaText: string;
       categoryFilter: string;
-      comingSoon?: boolean;
     }>;
   };
   projects: {
@@ -58,8 +57,10 @@ export interface Translations {
       web: string;
       keti: string;
       photoVideo: string;
+      apps: string;
     };
     comingSoonBadge: string;
+    openApp: string;
     visitSite: string;
     webPending: string;
     dtfTitle: string;
@@ -165,7 +166,7 @@ export const translations: Record<Language, Translations> = {
     },
     services: {
       title: "Kaj Počnem &",
-      subtitle: "Tri stvari, ki jih delam za stranke. Četrta je na poti.",
+      subtitle: "Tri storitve za stranke in aplikacije, ki sem jih naredil sam.",
       viewPricing: "Povpraševanje",
       items: [
         {
@@ -214,15 +215,18 @@ export const translations: Record<Language, Translations> = {
           categoryFilter: "photo"
         },
         {
-          id: "coming-soon",
+          id: "apps",
           number: "04",
-          title: "Kmalu",
-          tag: "COMING SOON",
-          desc: "Nekaj novega je na poti.",
-          highlights: [],
-          ctaText: "",
-          categoryFilter: "",
-          comingSoon: true
+          title: "Aplikacije",
+          tag: "SPLETNE APLIKACIJE, KI SEM JIH NAREDIL",
+          desc: "Poleg dela za stranke delam tudi svoje aplikacije. Obe tečeta kar v brskalniku na ketistudios.com.",
+          highlights: [
+            "ErasmusGo: izmenjave, usposabljanja in prostovoljstvo Erasmus+",
+            "Ajde!: 13 družabnih iger za en telefon",
+            "Brez namestitve, delujeta na telefonu in računalniku"
+          ],
+          ctaText: "Poglej aplikacije",
+          categoryFilter: "apps"
         }
       ]
     },
@@ -233,9 +237,11 @@ export const translations: Record<Language, Translations> = {
       filters: {
         web: "Spletne strani",
         keti: "DTF tisk",
-        photoVideo: "Foto & video"
+        photoVideo: "Foto & video",
+        apps: "Aplikacije"
       },
       comingSoonBadge: "Kmalu",
+      openApp: "Odpri aplikacijo",
       visitSite: "Obišči stran",
       webPending: "Spletne strani, ki sem jih izdelal, bodo kmalu objavljene tukaj.",
       dtfTitle: "DTF tisk v praksi",
@@ -356,7 +362,7 @@ export const translations: Record<Language, Translations> = {
     },
     services: {
       title: "What I Do &",
-      subtitle: "Three things I do for clients. A fourth is on the way.",
+      subtitle: "Three services for clients, plus apps I have built myself.",
       viewPricing: "Inquire",
       items: [
         {
@@ -405,15 +411,18 @@ export const translations: Record<Language, Translations> = {
           categoryFilter: "photo"
         },
         {
-          id: "coming-soon",
+          id: "apps",
           number: "04",
-          title: "Coming soon",
-          tag: "COMING SOON",
-          desc: "Something new is on the way.",
-          highlights: [],
-          ctaText: "",
-          categoryFilter: "",
-          comingSoon: true
+          title: "Apps",
+          tag: "WEB APPS I HAVE BUILT",
+          desc: "Besides client work, I build my own apps. Both run right in your browser on ketistudios.com.",
+          highlights: [
+            "ErasmusGo: Erasmus+ exchanges, training courses and volunteering",
+            "Ajde!: 13 party games for one phone",
+            "Nothing to install, works on phone and computer"
+          ],
+          ctaText: "See the apps",
+          categoryFilter: "apps"
         }
       ]
     },
@@ -424,9 +433,11 @@ export const translations: Record<Language, Translations> = {
       filters: {
         web: "Websites",
         keti: "DTF printing",
-        photoVideo: "Photo & video"
+        photoVideo: "Photo & video",
+        apps: "Apps"
       },
       comingSoonBadge: "Coming soon",
+      openApp: "Open the app",
       visitSite: "Visit site",
       webPending: "The websites I've built will be published here soon.",
       dtfTitle: "DTF printing in action",

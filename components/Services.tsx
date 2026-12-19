@@ -7,11 +7,12 @@ interface ServicesProps {
   onSelectCategory?: (category: string) => void;
 }
 
-// Same colour per service everywhere: web, DTF, photo & video
+// Same colour per service everywhere: web, DTF, photo & video, apps
 const accents = [
   { text: 'text-neon-green', border: 'hover:border-neon-green', button: 'bg-neon-green' },
   { text: 'text-orange-500', border: 'hover:border-orange-500', button: 'bg-orange-500' },
   { text: 'text-cyan-400', border: 'hover:border-cyan-400', button: 'bg-cyan-400' },
+  { text: 'text-neon-pink', border: 'hover:border-neon-pink', button: 'bg-neon-pink' },
 ];
 
 const Services: React.FC<ServicesProps> = ({ language, onSelectCategory }) => {
@@ -60,20 +61,9 @@ const Services: React.FC<ServicesProps> = ({ language, onSelectCategory }) => {
           </div>
         </Reveal>
 
-        {/* Three services + a coming-soon slot */}
+        {/* Three services + my own apps */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {t.items.map((item, idx) => {
-            if (item.comingSoon) {
-              return (
-                <Reveal key={item.id} direction="up" delay={idx * 120} className="h-full">
-                  <div className="h-full min-h-[220px] border-2 border-dashed border-zinc-800 p-6 sm:p-8 rounded-sm flex flex-col items-center justify-center text-center">
-                    <h3 className="text-2xl sm:text-3xl font-black uppercase text-zinc-500 tracking-tight mb-2">{item.title}</h3>
-                    <p className="text-zinc-400 text-sm sm:text-base">{item.desc}</p>
-                  </div>
-                </Reveal>
-              );
-            }
-
             const accent = accents[idx];
             return (
               <Reveal key={item.id} direction="up" delay={idx * 120} className="h-full">

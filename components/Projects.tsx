@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Reveal from './Reveal';
 import { Language, Translations, translations } from '../translations';
-import { DTF_VIDEOS, WEBSITES, YOUTUBE_VIDEO_TITLE, YOUTUBE_VIDEO_URL, type DtfVideo } from '../siteConfig';
+import { APPS, DTF_VIDEOS, SITE_URL, WEBSITES, YOUTUBE_VIDEO_TITLE, YOUTUBE_VIDEO_URL, type DtfVideo } from '../siteConfig';
 
 interface ProjectsProps {
   language: Language;
@@ -142,6 +142,28 @@ const PhotoVideo: React.FC<{ t: ProjectsText }> = ({ t }) => {
   );
 };
 
+const Apps: React.FC<{ language: Language; t: ProjectsText }> = ({ language, t }) => (
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {APPS.map((app) => (
+      <a
+        key={app.path}
+        href={`${SITE_URL}${app.path}`}
+        className="group bg-zinc-900 border-2 border-zinc-800 hover:border-neon-pink rounded-sm p-6 flex items-start gap-5 transition-colors"
+      >
+        <img src={`${SITE_URL}${app.icon}`} alt="" width={72} height={72} loading="lazy" className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl shrink-0" />
+        <div className="flex flex-col min-w-0">
+          <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">{app.name}</h3>
+          <p className="text-sm text-zinc-300 leading-relaxed mt-2 mb-4">
+            {language === 'sl' ? app.descriptionSl : app.descriptionEn}
+          </p>
+          <span className="text-sm font-bold text-neon-pink group-hover:text-white transition-colors">{t.openApp} →</span>
+          <span className="text-xs font-mono text-zinc-400 mt-1 break-all">ketistudios.com{app.path.replace(/\/$/, '')}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+);
+
 const Projects: React.FC<ProjectsProps> = ({ language, activeFilter = 'web', onFilterChange }) => {
   const t = translations[language].projects;
 
@@ -149,6 +171,7 @@ const Projects: React.FC<ProjectsProps> = ({ language, activeFilter = 'web', onF
     { id: 'web', icon: '💻', label: t.filters.web, active: 'bg-neon-green/10 border-neon-green', hover: 'hover:border-neon-green' },
     { id: 'keti', icon: '👕', label: t.filters.keti, active: 'bg-orange-500/10 border-orange-500', hover: 'hover:border-orange-500' },
     { id: 'photo', icon: '📸', label: t.filters.photoVideo, active: 'bg-cyan-500/10 border-cyan-400', hover: 'hover:border-cyan-400' },
+    { id: 'apps', icon: '📱', label: t.filters.apps, active: 'bg-neon-pink/10 border-neon-pink', hover: 'hover:border-neon-pink' },
   ];
 
   return (
@@ -165,7 +188,7 @@ const Projects: React.FC<ProjectsProps> = ({ language, activeFilter = 'web', onF
           <p className="text-zinc-400 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">{t.subtitle}</p>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto mb-12">
           {categories.map((category) => (
             <button
               key={category.id}
@@ -184,6 +207,7 @@ const Projects: React.FC<ProjectsProps> = ({ language, activeFilter = 'web', onF
         {activeFilter === 'web' && <Websites language={language} t={t} />}
         {activeFilter === 'keti' && <DtfVideos language={language} t={t} />}
         {activeFilter === 'photo' && <PhotoVideo t={t} />}
+        {activeFilter === 'apps' && <Apps language={language} t={t} />}
 
         {/* Bottom CTA to inquire */}
         <Reveal direction="up" delay={200} className="mt-14 text-center">

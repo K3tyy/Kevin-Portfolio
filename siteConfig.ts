@@ -1,5 +1,7 @@
 // Vse povezave na enem mestu. / All links in one place.
 
+export const SITE_URL = 'https://ketistudios.com';
+
 export const CONTACT_EMAIL = 'info@ketistudios.com';
 
 export const SOCIALS = {
@@ -48,5 +50,31 @@ export const DTF_VIDEOS: DtfVideo[] = [
     instagram: 'https://www.instagram.com/reel/Dgp8gKKot-s/',
     tiktok: 'https://www.tiktok.com/@ketistudios/video/7716607835332758817',
     preview: 'work/dtf-yamal.jpg',
+  },
+];
+
+export interface AppProject {
+  name: string;
+  /** Sub-page on ketistudios.com; the app deploys itself into that folder of the K3tyy/ketistudios.com repo. */
+  path: string;
+  icon: string;
+  descriptionSl: string;
+  descriptionEn: string;
+}
+
+export const APPS: AppProject[] = [
+  {
+    name: 'ErasmusGo',
+    path: '/erasmusgo/',
+    icon: '/erasmusgo/icon-192.png',
+    descriptionSl: 'Mladinske izmenjave, usposabljanja in prostovoljstvo Erasmus+ na enem mestu. Poiščeš projekte, ki so odprti za tvojo državo.',
+    descriptionEn: 'Erasmus+ youth exchanges, training courses and volunteering in one app. Find the projects open for your country.',
+  },
+  {
+    name: 'Ajde!',
+    path: '/ajde/',
+    icon: '/ajde/icons/icon-192.png',
+    descriptionSl: '13 družabnih iger za en telefon. Brez kart in brez registracije: igraš kar v brskalniku, v slovenščini ali angleščini.',
+    descriptionEn: '13 party games for one phone. No cards, no sign-up: play right in your browser, in English or Slovenian.',
   },
 ];
