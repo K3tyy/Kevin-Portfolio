@@ -150,12 +150,12 @@ export const translations: Record<Language, Translations> = {
       titleHighlight: "sem?",
       titleSuffix: "",
       p1: "Sem Kevin, 21-letni ustvarjalec, prijatelji pa me kličejo Keti. Od tod tudi ime Keti Studios. Pod njim združujem tri stvari, ki jih najraje počnem: spletne strani, tisk na tekstil ter foto in video.",
-      p2: "Začelo se je na srednji računalniški šoli, kjer sem spoznal osnove spletnega razvoja. Naprej sem se učil sam. Danes izdelujem vse od preprostih predstavitvenih strani do zahtevnejših projektov in spletnih trgovin, v Reactu ali WordPressu.",
+      p2: "Začelo se je na srednji računalniški šoli, kjer sem spoznal osnove spletnega razvoja. Znanje sem nadgradil na višji strokovni šoli, smer Računalništvo in informatika, ob tem pa sem se veliko učil tudi sam. Danes izdelujem vse od preprostih predstavitvenih strani do zahtevnejših projektov in spletnih trgovin, v Reactu ali WordPressu.",
       p3: "Fotografiral in snemal sem že prej, vedno s telefonom. Zdaj sem naredil korak naprej in kupil pravo kamero. Na tem področju sem še na začetku in se z vsakim snemanjem učim.",
       p4: "Tiskam s tehnologijo DTF, ki deluje na vseh vrstah tekstila: majicah, puloverjih, kapah, torbah in delovnih oblačilih. Lahko je en sam unikaten kos ali serija za celo ekipo.",
       factsTitle: "Hitra dejstva:",
       facts: [
-        "Srednja računalniška šola, naprej samouk",
+        "Višja strokovna šola, smer Računalništvo in informatika",
         "Spletne strani v Reactu in WordPressu",
         "DTF tisk na vse vrste tekstila",
         "Foto in video, zdaj s pravo kamero"
@@ -341,12 +341,12 @@ export const translations: Record<Language, Translations> = {
       titleHighlight: "am I?",
       titleSuffix: "",
       p1: "I'm Kevin, a 21-year-old creator. My friends call me Keti, which is where the name Keti Studios comes from. It brings together the three things I like doing most: websites, printing on fabric, and photo and video.",
-      p2: "It started at a computer science high school, where I learned the basics of web development. From there I taught myself. Today I build everything from simple presentation sites to more complex projects and online stores, in React or WordPress.",
+      p2: "It started at a computer science high school, where I learned the basics of web development. I built on that at a higher vocational college, studying Computer Science and Informatics, and taught myself a lot along the way. Today I build everything from simple presentation sites to more complex projects and online stores, in React or WordPress.",
       p3: "I've been taking photos and recording for a while, always on my phone. Now I've taken the next step and bought a real camera. I'm still at the beginning here and learning with every shoot.",
       p4: "I print with DTF, which works on any fabric: t-shirts, hoodies, caps, bags and workwear. It can be a single one-off piece or a batch for a whole team.",
       factsTitle: "Quick facts:",
       facts: [
-        "Computer science high school, self-taught since",
+        "Higher vocational college, Computer Science and Informatics",
         "Websites in React and WordPress",
         "DTF printing on any fabric",
         "Photo and video, now with a real camera"
