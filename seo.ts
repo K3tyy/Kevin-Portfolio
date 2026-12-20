@@ -2,6 +2,9 @@
 import { CONTACT_EMAIL, SITE_URL, SOCIALS } from './siteConfig';
 import type { Language } from './translations';
 
+// Proves to Google Search Console that Kevin owns the site. Must stay, or the verification is lost.
+const GOOGLE_SITE_VERIFICATION = 'FrroJk9q4UE73mjAFhVIYyNYUnP4dqhjjjcM2r6WEx0';
+
 export const LANGUAGES: Language[] = ['sl', 'en'];
 
 export const LANGUAGE_PATH: Record<Language, string> = { sl: '/', en: '/en/' };
@@ -113,6 +116,7 @@ export const renderHead = (lang: Language): string => {
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
     '<meta name="author" content="Kevin Kralj" />',
+    `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}" />`,
     '<meta name="robots" content="index, follow, max-image-preview:large" />',
     `<link rel="canonical" href="${url}" />`,
     ...LANGUAGES.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${LANGUAGE_PATH[l]}" />`),
