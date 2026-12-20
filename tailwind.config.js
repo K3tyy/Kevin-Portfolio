@@ -8,6 +8,10 @@ export default {
         cream: '#f1ece3', // logo
         neon: { green: '#ccff00', pink: '#ff00ff' },
       },
+      maxWidth: {
+        // Page width: 1280px on normal screens, about three quarters of the screen on big ones
+        site: 'max(80rem, min(76vw, 152vh))',
+      },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },

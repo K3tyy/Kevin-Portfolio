@@ -10,12 +10,12 @@ const About: React.FC<AboutProps> = ({ language }) => {
   const t = translations[language].about;
 
   return (
-    <section id="o-meni" className="py-24 md:py-32 px-4 sm:px-8 lg:px-16 relative bg-background border-t border-zinc-900">
+    <section id="o-meni" className="py-16 sm:py-24 md:py-32 px-4 sm:px-8 lg:px-16 relative bg-background border-t border-zinc-900">
       
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-neon-pink/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
 
-      <div className="max-w-7xl mx-auto flex flex-col gap-12">
+      <div className="max-w-site mx-auto flex flex-col gap-12">
         
         {/* Header & Intro Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">

@@ -36,7 +36,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 py-3 shadow-xl' : 'bg-transparent py-5'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
+      <div className="max-w-site mx-auto px-4 sm:px-8 flex items-center justify-between">
         
         {/* Brand Logo */}
           <div className="flex flex-col">
@@ -71,7 +71,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
               href={LANGUAGE_PATH.sl}
               hrefLang="sl"
               onClick={(e) => switchLanguage(e, 'sl')}
-              className={`px-2.5 py-1 rounded-full transition-all ${language === 'sl' ? 'bg-neon-green text-black font-bold shadow-sm' : 'text-zinc-400 hover:text-white'}`}
+              className={`px-3 py-2 lg:px-2.5 lg:py-1 rounded-full transition-all ${language === 'sl' ? 'bg-neon-green text-black font-bold shadow-sm' : 'text-zinc-400 hover:text-white'}`}
               title="Slovenščina"
             >
               SL
@@ -81,7 +81,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
               href={LANGUAGE_PATH.en}
               hrefLang="en"
               onClick={(e) => switchLanguage(e, 'en')}
-              className={`px-2.5 py-1 rounded-full transition-all ${language === 'en' ? 'bg-neon-green text-black font-bold shadow-sm' : 'text-zinc-400 hover:text-white'}`}
+              className={`px-3 py-2 lg:px-2.5 lg:py-1 rounded-full transition-all ${language === 'en' ? 'bg-neon-green text-black font-bold shadow-sm' : 'text-zinc-400 hover:text-white'}`}
               title="English"
             >
               EN
@@ -133,7 +133,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
                   href={LANGUAGE_PATH.sl}
                   hrefLang="sl"
                   onClick={(e) => switchLanguage(e, 'sl')}
-                  className={`px-3 py-1 rounded-full ${language === 'sl' ? 'bg-neon-green text-black font-bold' : 'text-zinc-400'}`}
+                  className={`px-4 py-2 rounded-full ${language === 'sl' ? 'bg-neon-green text-black font-bold' : 'text-zinc-400'}`}
                 >
                   SL
                 </a>
@@ -141,7 +141,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
                   href={LANGUAGE_PATH.en}
                   hrefLang="en"
                   onClick={(e) => switchLanguage(e, 'en')}
-                  className={`px-3 py-1 rounded-full ${language === 'en' ? 'bg-neon-green text-black font-bold' : 'text-zinc-400'}`}
+                  className={`px-4 py-2 rounded-full ${language === 'en' ? 'bg-neon-green text-black font-bold' : 'text-zinc-400'}`}
                 >
                   EN
                 </a>

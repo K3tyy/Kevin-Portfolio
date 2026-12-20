@@ -29,13 +29,13 @@ const Services: React.FC<ServicesProps> = ({ language, onSelectCategory }) => {
   };
 
   return (
-    <section id="storitve" className="py-24 md:py-32 px-4 sm:px-8 lg:px-16 bg-zinc-950 border-t border-zinc-900 relative overflow-hidden">
+    <section id="storitve" className="py-16 sm:py-24 md:py-32 px-4 sm:px-8 lg:px-16 bg-zinc-950 border-t border-zinc-900 relative overflow-hidden">
       
       {/* Decorative ambient background glows */}
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-neon-green/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
       <div className="absolute bottom-10 left-10 w-96 h-96 bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
 
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-site mx-auto">
         
         {/* Section Heading */}
         <Reveal direction="up">
@@ -85,11 +85,11 @@ const Services: React.FC<ServicesProps> = ({ language, onSelectCategory }) => {
                   <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
                     <button
                       onClick={() => handleCategoryClick(item.categoryFilter)}
-                      className={`px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-sm transition-colors text-black hover:bg-white ${accent.button}`}
+                      className={`px-5 py-3 lg:py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-sm transition-colors text-black hover:bg-white ${accent.button}`}
                     >
                       {item.ctaText} →
                     </button>
-                    <a href="#kontakt" className="text-sm text-zinc-400 hover:text-white underline underline-offset-4 py-1">
+                    <a href="#kontakt" className="text-sm text-zinc-400 hover:text-white underline underline-offset-4 py-2.5 lg:py-1">
                       {t.viewPricing}
                     </a>
                   </div>

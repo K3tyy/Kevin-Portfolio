@@ -56,9 +56,9 @@ const skillsData = [
 
 const Skills: React.FC = () => {
   return (
-    <section className="py-24 md:py-32 px-4 sm:px-8 lg:px-16 bg-zinc-950 border-y border-zinc-900 relative overflow-hidden">
+    <section className="py-16 sm:py-24 md:py-32 px-4 sm:px-8 lg:px-16 bg-zinc-950 border-y border-zinc-900 relative overflow-hidden">
       
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-site mx-auto">
         <Reveal direction="up">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
             <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter text-white leading-none">

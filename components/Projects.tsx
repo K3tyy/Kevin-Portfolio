@@ -16,7 +16,7 @@ const getYouTubeId = (url: string): string | null =>
   url.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/)?.[1] ?? null;
 
 const PendingCard: React.FC<{ title?: string; text: string; badge: string }> = ({ title, text, badge }) => (
-  <div className="h-full min-h-[280px] bg-zinc-900 border-2 border-dashed border-zinc-800 rounded-sm p-8 flex flex-col items-center justify-center text-center">
+  <div className="h-full min-h-[17.5rem] bg-zinc-900 border-2 border-dashed border-zinc-800 rounded-sm p-8 flex flex-col items-center justify-center text-center">
     <img src="/keti_studios_logo.webp" alt="" loading="lazy" className="w-40 h-auto opacity-25 mb-6" />
     {title && <h3 className="text-xl font-black uppercase text-white mb-2">{title}</h3>}
     <p className="text-sm text-zinc-400 max-w-sm">{text}</p>
@@ -103,7 +103,7 @@ const DtfVideos: React.FC<{ language: Language; t: ProjectsText }> = ({ language
         <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mb-2">{t.dtfTitle}</h3>
         <p className="text-zinc-300 leading-relaxed">{t.dtfDesc}</p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-[300px] sm:max-w-2xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-[18.75rem] sm:max-w-2xl mx-auto">
         {DTF_VIDEOS.map((video) => (
           <DtfCard key={video.preview} video={video} language={language} t={t} />
         ))}
@@ -150,7 +150,7 @@ const Apps: React.FC<{ language: Language; t: ProjectsText }> = ({ language, t }
         href={`${SITE_URL}${app.path}`}
         className="group bg-zinc-900 border-2 border-zinc-800 hover:border-neon-pink rounded-sm p-6 flex items-start gap-5 transition-colors"
       >
-        <img src={`${SITE_URL}${app.icon}`} alt="" width={72} height={72} loading="lazy" className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl shrink-0" />
+        <img src={`${SITE_URL}${app.icon}`} alt="" width={72} height={72} loading="lazy" className="w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem] rounded-2xl shrink-0" />
         <div className="flex flex-col min-w-0">
           <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">{app.name}</h3>
           <p className="text-sm text-zinc-300 leading-relaxed mt-2 mb-4">
@@ -175,8 +175,8 @@ const Projects: React.FC<ProjectsProps> = ({ language, activeFilter = 'web', onF
   ];
 
   return (
-    <section id="projekti" className="py-24 md:py-32 px-4 sm:px-8 lg:px-16 bg-background border-t border-zinc-900 relative">
-      <div className="max-w-7xl mx-auto">
+    <section id="projekti" className="py-16 sm:py-24 md:py-32 px-4 sm:px-8 lg:px-16 bg-background border-t border-zinc-900 relative">
+      <div className="max-w-site mx-auto">
 
         <Reveal direction="down" className="mb-10 text-center">
           <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter text-white mb-4">

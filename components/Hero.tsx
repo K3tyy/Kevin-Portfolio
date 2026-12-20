@@ -17,7 +17,7 @@ const Hero: React.FC<HeroProps> = ({ language }) => {
       {/* Background glow ambiance */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] h-[85vw] md:w-[45vw] md:h-[45vw] bg-neon-green/10 blur-[130px] rounded-full pointer-events-none -z-10"></div>
 
-      <div className="w-full max-w-7xl mx-auto relative z-10">
+      <div className="w-full max-w-site mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* Logo: above the headline on phones, beside it on desktop */}
@@ -27,7 +27,7 @@ const Hero: React.FC<HeroProps> = ({ language }) => {
               alt="Keti Studios"
               width={1400}
               height={641}
-              className="w-full max-w-[340px] sm:max-w-md lg:max-w-none h-auto"
+              className="w-full max-w-[21.25rem] sm:max-w-md lg:max-w-none h-auto"
             />
           </Reveal>
 

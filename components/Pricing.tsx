@@ -10,13 +10,13 @@ const Pricing: React.FC<PricingProps> = ({ language }) => {
   const t = translations[language].pricing;
 
   return (
-    <section id="cenik" className="py-24 px-4 sm:px-8 lg:px-16 bg-zinc-950 relative overflow-hidden border-t border-zinc-900">
+    <section id="cenik" className="py-16 sm:py-24 px-4 sm:px-8 lg:px-16 bg-zinc-950 relative overflow-hidden border-t border-zinc-900">
       
       {/* Background glow decoration */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-neon-green/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-400/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
 
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-site mx-auto">
         
         {/* Section Header */}
         <Reveal direction="up" className="text-center mb-12">
@@ -77,7 +77,7 @@ const Pricing: React.FC<PricingProps> = ({ language }) => {
                     <span className="text-xs font-mono font-bold text-zinc-500 group-hover:text-neon-green transition-colors">
                       0{idx + 1}
                     </span>
-                    <span className="text-[10px] font-mono text-cyan-400 px-2 py-0.5 bg-cyan-950/30 border border-cyan-800/40 rounded uppercase">
+                    <span className="text-[0.6875rem] font-mono text-cyan-400 px-2 py-0.5 bg-cyan-950/30 border border-cyan-800/40 rounded uppercase">
                       {card.perk}
                     </span>
                   </div>

@@ -24,9 +24,9 @@ const Testimonials: React.FC<TestimonialsProps> = ({ language }) => {
   const testimonials = getTestimonials(language);
 
   return (
-    <section className="py-24 px-4 sm:px-8 lg:px-16 bg-background relative overflow-hidden border-t border-zinc-900">
+    <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-16 bg-background relative overflow-hidden border-t border-zinc-900">
       
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-site mx-auto">
         <Reveal direction="up" className="mb-16 flex flex-col items-start md:items-center md:text-center">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-full bg-neon-green"></span>
@@ -76,7 +76,7 @@ const Testimonials: React.FC<TestimonialsProps> = ({ language }) => {
                         ? 'Tukaj še ni mnenja. Sodelujva in bodi prva stranka, ki ga napiše.'
                         : 'No review here yet. Work with me and be the first to write one.'}
                     </p>
-                    <a href="#kontakt" className={`mt-auto text-sm font-bold hover:text-white transition-colors ${color}`}>
+                    <a href="#kontakt" className={`mt-auto py-2.5 -mb-2.5 lg:py-0 lg:mb-0 text-sm font-bold hover:text-white transition-colors ${color}`}>
                       {language === 'sl' ? 'Začniva projekt' : 'Start a project'} →
                     </a>
                   </>

@@ -29,13 +29,13 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
   };
 
   return (
-    <section id="kontakt" className="py-24 md:py-32 px-4 sm:px-8 lg:px-16 bg-zinc-900 relative">
+    <section id="kontakt" className="py-16 sm:py-24 md:py-32 px-4 sm:px-8 lg:px-16 bg-zinc-900 relative">
       
       {/* Glow backgrounds */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-neon-pink/10 blur-[130px] rounded-full pointer-events-none -z-10"></div>
       <div className="absolute bottom-10 right-10 w-80 h-80 bg-neon-green/10 blur-[130px] rounded-full pointer-events-none -z-10"></div>
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="max-w-site mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
         {/* Left Text & Socials Side */}
         <div className="lg:col-span-5 flex flex-col justify-center">
