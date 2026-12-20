@@ -13,7 +13,7 @@ export const languageFromPath = (pathname: string): Language => (/^\/en(\/|$)/.t
 
 export const SEO: Record<Language, { title: string; description: string; locale: string }> = {
   sl: {
-    title: 'Keti Studios | Kevin Kralj: spletne strani, DTF tisk, photo/video',
+    title: 'Keti Studios | Kevin Kralj: spletne strani, DTF tisk, slike/video',
     description:
       'Keti Studios je ustvarjalna znamka Kevina Kralja iz Slovenije: izdelava spletnih strani, DTF tisk na tekstil ter fotografija in video. Piši za ponudbo.',
     locale: 'sl_SI',
