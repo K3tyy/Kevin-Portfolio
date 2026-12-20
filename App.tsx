@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -11,13 +11,36 @@ import Marquee from './components/Marquee';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import ScrollToTop from './components/ScrollToTop';
+import { LANGUAGE_PATH, SEO, languageFromPath } from './seo';
 import { Language, translations } from './translations';
 
-function App() {
-  const [language, setLanguage] = useState<Language>('sl');
+interface AppProps {
+  initialLanguage: Language;
+}
+
+function App({ initialLanguage }: AppProps) {
+  const [language, setLanguage] = useState<Language>(initialLanguage);
   const [activeProjectFilter, setActiveProjectFilter] = useState<string>('web');
 
   const marqueeText = translations[language].marquee;
+
+  // Each language has its own address, so both can be found in search
+  const changeLanguage = (next: Language) => {
+    if (next === language) return;
+    window.history.pushState(null, '', LANGUAGE_PATH[next]);
+    setLanguage(next);
+  };
+
+  useEffect(() => {
+    const onPopState = () => setLanguage(languageFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = SEO[language].title;
+  }, [language]);
 
   const handleSelectCategory = (category: string) => {
     setActiveProjectFilter(category);
@@ -31,7 +54,7 @@ function App() {
       {/* Floating / Sticky Navigation with Language Switcher */}
       <Navbar 
         language={language} 
-        onLanguageChange={setLanguage} 
+        onLanguageChange={changeLanguage} 
       />
 
       <main className="w-full">

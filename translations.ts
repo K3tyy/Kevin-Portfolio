@@ -133,7 +133,7 @@ export const translations: Record<Language, Translations> = {
     hero: {
       titleLead: "Tvoja ideja.",
       titleLines: ["Na spletu.", "Na majici.", "Na videu."],
-      bio: "Sem Kevin in stojim za Keti Studios. Izdelujem spletne strani, tiskam na tekstil ter fotografiram in snemam. Ti prineseš idejo, jaz poskrbim, da jo ljudje vidijo.",
+      bio: "Sem Kevin Kralj in stojim za Keti Studios. Izdelujem spletne strani, tiskam na tekstil ter fotografiram in snemam. Ti prineseš idejo, jaz poskrbim, da jo ljudje vidijo.",
       exploreWork: "Poglej moje delo",
       contactMe: "Stopi v stik",
       age: "21",
@@ -147,10 +147,10 @@ export const translations: Record<Language, Translations> = {
     },
     marquee: "SPLETNE STRANI • DTF TISK NA TEKSTIL • FOTOGRAFIJA • VIDEOGRAFIJA • KETI STUDIOS • ",
     about: {
-      titlePrefix: "Kdo",
-      titleHighlight: "sem?",
+      titlePrefix: "Sem",
+      titleHighlight: "Kevin Kralj.",
       titleSuffix: "",
-      p1: "Sem Kevin, 21-letni ustvarjalec, prijatelji pa me kličejo Keti. Od tod tudi ime Keti Studios. Pod njim združujem tri stvari, ki jih najraje počnem: spletne strani, tisk na tekstil ter foto in video.",
+      p1: "Star sem 21 let, prihajam iz Slovenije, prijatelji pa me kličejo Keti. Od tod ime Keti Studios. To je moja ustvarjalna znamka, pod katero izdelujem spletne strani, tiskam na tekstil ter fotografiram in snemam.",
       p2: "Začelo se je na srednji računalniški šoli, kjer sem spoznal osnove spletnega razvoja. Znanje sem nadgradil na višji strokovni šoli, smer Računalništvo in informatika, ob tem pa sem se veliko učil tudi sam. Danes izdelujem vse od preprostih predstavitvenih strani do zahtevnejših projektov in spletnih trgovin, v Reactu ali WordPressu.",
       p3: "Fotografiral in snemal sem že prej, vedno s telefonom. Zdaj sem naredil korak naprej in kupil pravo kamero. Na tem področju sem še na začetku in se z vsakim snemanjem učim.",
       p4: "Tiskam s tehnologijo DTF, ki deluje na vseh vrstah tekstila: majicah, puloverjih, kapah, torbah in delovnih oblačilih. Lahko je en sam unikaten kos ali serija za celo ekipo.",
@@ -313,7 +313,7 @@ export const translations: Record<Language, Translations> = {
       emailLabel: "Email naslov"
     },
     footer: {
-      builtWith: "Keti Studios",
+      builtWith: "Keti Studios, Kevin Kralj",
       allRightsReserved: "Vse pravice pridržane."
     }
   },
@@ -329,7 +329,7 @@ export const translations: Record<Language, Translations> = {
     hero: {
       titleLead: "Your idea.",
       titleLines: ["On the web.", "On a shirt.", "On video."],
-      bio: "I'm Kevin, the person behind Keti Studios. I build websites, print on fabric, and shoot photos and video. You bring the idea, I make sure people see it.",
+      bio: "I'm Kevin Kralj, the person behind Keti Studios. I build websites, print on fabric, and shoot photos and video. You bring the idea, I make sure people see it.",
       exploreWork: "See my work",
       contactMe: "Get in touch",
       age: "21",
@@ -343,10 +343,10 @@ export const translations: Record<Language, Translations> = {
     },
     marquee: "WEBSITES • DTF PRINTING ON ANY FABRIC • PHOTOGRAPHY • VIDEOGRAPHY • KETI STUDIOS • ",
     about: {
-      titlePrefix: "Who",
-      titleHighlight: "am I?",
+      titlePrefix: "I'm",
+      titleHighlight: "Kevin Kralj.",
       titleSuffix: "",
-      p1: "I'm Kevin, a 21-year-old creator. My friends call me Keti, which is where the name Keti Studios comes from. It brings together the three things I like doing most: websites, printing on fabric, and photo and video.",
+      p1: "I'm 21, from Slovenia, and my friends call me Keti. That's where the name Keti Studios comes from. It's my creative brand, where I build websites, print on fabric, and shoot photos and video.",
       p2: "It started at a computer science high school, where I learned the basics of web development. I built on that at a higher vocational college, studying Computer Science and Informatics, and taught myself a lot along the way. Today I build everything from simple presentation sites to more complex projects and online stores, in React or WordPress.",
       p3: "I've been taking photos and recording for a while, always on my phone. Now I've taken the next step and bought a real camera. I'm still at the beginning here and learning with every shoot.",
       p4: "I print with DTF, which works on any fabric: t-shirts, hoodies, caps, bags and workwear. It can be a single one-off piece or a batch for a whole team.",
@@ -509,7 +509,7 @@ export const translations: Record<Language, Translations> = {
       emailLabel: "Email address"
     },
     footer: {
-      builtWith: "Keti Studios",
+      builtWith: "Keti Studios, Kevin Kralj",
       allRightsReserved: "All rights reserved."
     }
   }

@@ -3,8 +3,13 @@ import React, { useEffect, useState } from 'react';
 const CustomCursor: React.FC = () => {
   const [position, setPosition] = useState({ x: -100, y: -100 });
   const [isHovering, setIsHovering] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    // Touch devices have no cursor
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    setEnabled(true);
+
     const moveCursor = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
     };
@@ -33,8 +38,7 @@ const CustomCursor: React.FC = () => {
     };
   }, []);
 
-  // Don't render cursor on touch devices
-  if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+  if (!enabled) {
     return null;
   }
 

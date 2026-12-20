@@ -50,7 +50,7 @@ const Services: React.FC<ServicesProps> = ({ language, onSelectCategory }) => {
               <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter text-white leading-none">
                 {t.title}{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-green via-emerald-400 to-cyan-400">
-                  {language === 'sl' ? 'Kaj Znam.' : 'What I Do.'}
+                  {language === 'sl' ? 'Kaj Znam.' : 'What I Know.'}
                 </span>
               </h2>
             </div>

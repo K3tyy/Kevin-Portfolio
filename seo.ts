@@ -1,0 +1,152 @@
+// Everything search engines, AI assistants and link previews read about the site.
+import { CONTACT_EMAIL, SITE_URL, SOCIALS } from './siteConfig';
+import type { Language } from './translations';
+
+export const LANGUAGES: Language[] = ['sl', 'en'];
+
+export const LANGUAGE_PATH: Record<Language, string> = { sl: '/', en: '/en/' };
+
+export const languageFromPath = (pathname: string): Language => (/^\/en(\/|$)/.test(pathname) ? 'en' : 'sl');
+
+export const SEO: Record<Language, { title: string; description: string; locale: string }> = {
+  sl: {
+    title: 'Keti Studios | Kevin Kralj: spletne strani, DTF tisk, video',
+    description:
+      'Keti Studios je ustvarjalna znamka Kevina Kralja iz Slovenije: izdelava spletnih strani, DTF tisk na tekstil ter fotografija in video. Piši za ponudbo.',
+    locale: 'sl_SI',
+  },
+  en: {
+    title: 'Keti Studios | Kevin Kralj: websites, DTF printing, video',
+    description:
+      'Keti Studios is the creative brand of Kevin Kralj from Slovenia: websites, DTF printing on fabric, photography and video. Get in touch for a quote.',
+    locale: 'en_US',
+  },
+};
+
+const SERVICES: Record<Language, Array<{ name: string; description: string }>> = {
+  sl: [
+    { name: 'Izdelava spletnih strani', description: 'Predstavitvene spletne strani, zahtevnejši projekti in spletne trgovine v Reactu in WordPressu.' },
+    { name: 'DTF tisk na tekstil', description: 'Tisk motivov, logotipov in napisov na majice, puloverje, kape, torbe in delovna oblačila.' },
+    { name: 'Fotografija in videografija', description: 'Fotografije izdelkov, ljudi in prostorov ter kratki in daljši videi z montažo.' },
+  ],
+  en: [
+    { name: 'Website development', description: 'Presentation websites, more complex projects and online stores in React and WordPress.' },
+    { name: 'DTF printing on fabric', description: 'Designs, logos and text printed on t-shirts, hoodies, caps, bags and workwear.' },
+    { name: 'Photography and videography', description: 'Photos of products, people and spaces, plus short and longer videos with editing.' },
+  ],
+};
+
+const structuredData = (lang: Language) => {
+  const url = SITE_URL + LANGUAGE_PATH[lang];
+  const org = { '@id': `${SITE_URL}/#organization` };
+  const person = { '@id': `${SITE_URL}/#kevin-kralj` };
+  const profiles = [SOCIALS.instagram, SOCIALS.tiktok, SOCIALS.facebook, SOCIALS.youtube];
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: 'Keti Studios',
+        alternateName: ['KetiStudios', 'ketistudios.com'],
+        inLanguage: LANGUAGES,
+        publisher: org,
+      },
+      {
+        '@type': 'Organization',
+        ...org,
+        name: 'Keti Studios',
+        url: `${SITE_URL}/`,
+        logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
+        image: `${SITE_URL}/og-image.png`,
+        description: SEO[lang].description,
+        email: CONTACT_EMAIL,
+        founder: person,
+        address: { '@type': 'PostalAddress', addressCountry: 'SI' },
+        sameAs: profiles,
+        makesOffer: SERVICES[lang].map((service) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', ...service, provider: org },
+        })),
+      },
+      {
+        '@type': 'Person',
+        ...person,
+        name: 'Kevin Kralj',
+        givenName: 'Kevin',
+        familyName: 'Kralj',
+        alternateName: 'Keti',
+        url: `${SITE_URL}/`,
+        image: `${SITE_URL}/kevin-kralj.webp`,
+        jobTitle: lang === 'sl' ? 'Ustanovitelj znamke Keti Studios' : 'Founder of Keti Studios',
+        worksFor: org,
+        knowsAbout: SERVICES[lang].map((service) => service.name),
+        sameAs: profiles,
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: SEO[lang].title,
+        description: SEO[lang].description,
+        inLanguage: lang,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: [org, person],
+      },
+    ],
+  };
+};
+
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+export const renderHead = (lang: Language): string => {
+  const { title, description, locale } = SEO[lang];
+  const url = SITE_URL + LANGUAGE_PATH[lang];
+  const image = `${SITE_URL}/og-image.png`;
+  const otherLocales = LANGUAGES.filter((l) => l !== lang).map((l) => SEO[l].locale);
+  const property = (name: string, content: string) => `<meta property="${name}" content="${escapeHtml(content)}" />`;
+
+  return [
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}" />`,
+    '<meta name="author" content="Kevin Kralj" />',
+    '<meta name="robots" content="index, follow, max-image-preview:large" />',
+    `<link rel="canonical" href="${url}" />`,
+    ...LANGUAGES.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${LANGUAGE_PATH[l]}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`,
+    property('og:type', 'website'),
+    property('og:site_name', 'Keti Studios'),
+    property('og:title', title),
+    property('og:description', description),
+    property('og:url', url),
+    property('og:locale', locale),
+    ...otherLocales.map((l) => property('og:locale:alternate', l)),
+    property('og:image', image),
+    property('og:image:width', '1200'),
+    property('og:image:height', '630'),
+    property('og:image:alt', 'Keti Studios'),
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<script type="application/ld+json">${JSON.stringify(structuredData(lang)).replace(/</g, '\\u003c')}</script>`,
+  ].join('\n    ');
+};
+
+export const renderSitemap = (lastmod: string): string => {
+  const alternates = [
+    ...LANGUAGES.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${LANGUAGE_PATH[l]}" />`),
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`,
+  ].join('\n');
+  const pages = LANGUAGES.map(
+    (l) => `  <url>\n    <loc>${SITE_URL}${LANGUAGE_PATH[l]}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`,
+  );
+  const apps = ['/erasmusgo/', '/ajde/'].map((path) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n  </url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[...pages, ...apps].join('\n')}
+</urlset>
+`;
+};
+
+export const renderRobots = (): string => `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;

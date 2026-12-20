@@ -19,7 +19,7 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
           <div className="flex flex-col">
         <a href="#" className="flex items-center group">
           <img
-             src="keti_studios_logo.png"
+             src="/keti_studios_logo.webp"
              alt="Keti Studios"
              className="h-8 sm:h-10 w-auto object-contain hover:scale-105 transition-transform"
           />
@@ -27,7 +27,7 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
           </div>
           <span className="hidden sm:inline text-zinc-700">•</span>
           <p className="text-zinc-500 font-mono text-xs sm:text-sm">
-            © {new Date().getFullYear()} {t.builtWith}
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {t.builtWith}
           </p>
         </div>
 

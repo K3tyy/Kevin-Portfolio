@@ -11,6 +11,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = 'https://github.com/K3tyy/ketistudios.com.git';
+const SITE = 'https://ketistudios.com';
+// Public by design: it must match the file of the same name in /public.
+const INDEXNOW_KEY = 'bcdedf53ef9c5434c4e0f5694507f99a';
 const MANIFEST = '.portfolio-files';
 // The site's home page is always the portfolio.
 const ALWAYS_OWNED = ['index.html'];
@@ -20,7 +23,34 @@ const root = fileURLToPath(new URL('..', import.meta.url)).replace(/^[a-z]:/, (d
 const dist = path.join(root, 'dist');
 const git = (args, cwd) => execFileSync('git', args, { cwd, stdio: 'inherit' });
 
-execSync('npx vite build', { cwd: root, stdio: 'inherit' });
+// Waits until the new version is live, then tells Bing, Yandex and other IndexNow search engines.
+// (Google does not support IndexNow; it uses the sitemap and Search Console.)
+async function announce() {
+  const version = fs.readdirSync(path.join(dist, 'assets')).find((name) => name.endsWith('.js'));
+  for (let attempt = 1; ; attempt += 1) {
+    const html = await fetch(`${SITE}/?v=${Date.now()}`).then((r) => r.text(), () => '');
+    if (html.includes(version)) break;
+    if (attempt === 30) {
+      console.log(`Pushed, but ${SITE} does not show the new version yet. Check again in a few minutes.`);
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
+  }
+  console.log(`Live: ${SITE}`);
+
+  try {
+    const response = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host: new URL(SITE).host, key: INDEXNOW_KEY, urlList: [`${SITE}/`, `${SITE}/en/`] }),
+    });
+    console.log(`IndexNow: ${response.status} ${response.ok ? '(search engines notified)' : await response.text()}`);
+  } catch (error) {
+    console.log(`IndexNow could not be reached (the site itself is fine): ${error.message}`);
+  }
+}
+
+execSync('npm run build', { cwd: root, stdio: 'inherit' });
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ketistudios-deploy-'));
 try {
@@ -49,7 +79,7 @@ try {
   } else {
     git(['commit', '-q', '-m', `Deploy Keti Studios portfolio ${new Date().toISOString().slice(0, 16)}`], dir);
     git(['push', 'origin', 'HEAD'], dir);
-    console.log('Published to https://ketistudios.com (live within a minute or two).');
+    await announce();
   }
 } finally {
   fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });

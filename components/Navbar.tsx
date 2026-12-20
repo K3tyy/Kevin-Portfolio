@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { LANGUAGE_PATH } from '../seo';
 import { Language, translations } from '../translations';
 
 interface NavbarProps {
@@ -19,6 +20,12 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const switchLanguage = (e: React.MouseEvent, lang: Language) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let the browser open a new tab
+    e.preventDefault();
+    onLanguageChange(lang);
+  };
+
   const navLinks = [
     { href: '#o-meni', label: t.about },
     { href: '#storitve', label: t.skills },
@@ -35,7 +42,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
           <div className="flex flex-col">
         <a href="#" className="flex items-center group">
           <img
-             src="keti_chameleon_logo.png"
+             src="/keti_chameleon_logo.webp"
              alt="Keti Studios"
              className="h-11 sm:h-14 w-auto object-contain hover:scale-105 transition-transform"
           />
@@ -60,21 +67,25 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
           
           {/* Language Switcher Pill */}
           <div className="flex items-center bg-zinc-900 border border-zinc-700/80 rounded-full p-1 text-xs font-mono">
-            <button
-              onClick={() => onLanguageChange('sl')}
+            <a
+              href={LANGUAGE_PATH.sl}
+              hrefLang="sl"
+              onClick={(e) => switchLanguage(e, 'sl')}
               className={`px-2.5 py-1 rounded-full transition-all ${language === 'sl' ? 'bg-neon-green text-black font-bold shadow-sm' : 'text-zinc-400 hover:text-white'}`}
               title="Slovenščina"
             >
               SL
-            </button>
+            </a>
             <span className="text-zinc-600 px-0.5">|</span>
-            <button
-              onClick={() => onLanguageChange('en')}
+            <a
+              href={LANGUAGE_PATH.en}
+              hrefLang="en"
+              onClick={(e) => switchLanguage(e, 'en')}
               className={`px-2.5 py-1 rounded-full transition-all ${language === 'en' ? 'bg-neon-green text-black font-bold shadow-sm' : 'text-zinc-400 hover:text-white'}`}
               title="English"
             >
               EN
-            </button>
+            </a>
           </div>
 
           {/* Quick CTA button */}
@@ -118,18 +129,22 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
             <div className="pt-2 flex items-center justify-between">
               <span className="text-xs font-mono text-zinc-500">Jezik / Language:</span>
               <div className="flex items-center bg-zinc-900 border border-zinc-700 rounded-full p-1 text-xs font-mono">
-                <button
-                  onClick={() => onLanguageChange('sl')}
+                <a
+                  href={LANGUAGE_PATH.sl}
+                  hrefLang="sl"
+                  onClick={(e) => switchLanguage(e, 'sl')}
                   className={`px-3 py-1 rounded-full ${language === 'sl' ? 'bg-neon-green text-black font-bold' : 'text-zinc-400'}`}
                 >
                   SL
-                </button>
-                <button
-                  onClick={() => onLanguageChange('en')}
+                </a>
+                <a
+                  href={LANGUAGE_PATH.en}
+                  hrefLang="en"
+                  onClick={(e) => switchLanguage(e, 'en')}
                   className={`px-3 py-1 rounded-full ${language === 'en' ? 'bg-neon-green text-black font-bold' : 'text-zinc-400'}`}
                 >
                   EN
-                </button>
+                </a>
               </div>
             </div>
             <a

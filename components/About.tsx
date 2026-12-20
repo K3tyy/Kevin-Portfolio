@@ -27,8 +27,11 @@ const About: React.FC<AboutProps> = ({ language }) => {
               
               <div className="relative overflow-hidden rounded-2xl border-4 border-zinc-800 bg-zinc-900 aspect-square sm:aspect-[4/5] flex items-center justify-center">
                 <img 
-                  src="kevin_pic.jpg" 
-                  alt="Kevin, Keti Studios" 
+                  src="/kevin-kralj.webp"
+                  width={900}
+                  height={1200}
+                  loading="lazy" 
+                  alt={language === 'sl' ? 'Kevin Kralj, ustanovitelj Keti Studios' : 'Kevin Kralj, founder of Keti Studios'} 
                   className="w-full h-full object-cover grayscale contrast-115 brightness-95 opacity-90 hover:opacity-100 hover:grayscale-0 hover:brightness-105 hover:scale-105 transition-all duration-700"
                 />
                 
@@ -37,7 +40,7 @@ const About: React.FC<AboutProps> = ({ language }) => {
                   <div className="flex items-center gap-2 mb-1">
                     <span className="w-2.5 h-2.5 rounded-full bg-neon-green animate-ping"></span>
                     <span className="font-mono text-neon-green font-bold text-sm sm:text-base">
-                      KEVIN • {t.nicknameLabel}
+                      KEVIN KRALJ • {t.nicknameLabel}
                     </span>
                   </div>
                   <span className="text-zinc-300 text-xs sm:text-sm font-mono">
@@ -49,7 +52,7 @@ const About: React.FC<AboutProps> = ({ language }) => {
              {/* Floating aesthetic badge with Logo */}
               <div className="absolute -top-5 -right-3 sm:-right-6 bg-zinc-900 border-2 border-neon-green p-3 sm:p-4 rounded-full w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center animate-float shadow-xl group">
                 <img
-                  src="keti_chameleon_logo.png"
+                  src="/keti_chameleon_logo.webp"
                   alt="Keti Studios"
                   className="w-full h-full object-contain p-1.5 hover:scale-110 transition-transform"
                 />

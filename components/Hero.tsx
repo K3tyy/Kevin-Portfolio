@@ -23,7 +23,7 @@ const Hero: React.FC<HeroProps> = ({ language }) => {
           {/* Logo: above the headline on phones, beside it on desktop */}
           <Reveal direction="up" delay={100} className="lg:col-span-6 lg:order-2">
             <img
-              src="keti_studios_logo.png"
+              src="/keti_studios_logo.webp"
               alt="Keti Studios"
               width={1400}
               height={641}

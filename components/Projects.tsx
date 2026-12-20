@@ -17,7 +17,7 @@ const getYouTubeId = (url: string): string | null =>
 
 const PendingCard: React.FC<{ title?: string; text: string; badge: string }> = ({ title, text, badge }) => (
   <div className="h-full min-h-[280px] bg-zinc-900 border-2 border-dashed border-zinc-800 rounded-sm p-8 flex flex-col items-center justify-center text-center">
-    <img src="keti_studios_logo.png" alt="" className="w-40 h-auto opacity-25 mb-6" />
+    <img src="/keti_studios_logo.webp" alt="" loading="lazy" className="w-40 h-auto opacity-25 mb-6" />
     {title && <h3 className="text-xl font-black uppercase text-white mb-2">{title}</h3>}
     <p className="text-sm text-zinc-400 max-w-sm">{text}</p>
     <span className="mt-4 text-xs font-bold text-cream border border-zinc-700 rounded-full px-3 py-1">{badge}</span>
@@ -84,7 +84,7 @@ const DtfCard: React.FC<{ video: DtfVideo; language: Language; t: ProjectsText }
         ) : (
           <button onClick={() => setChoosing(true)} aria-label={`${t.watchVideo}: ${title}`} className="absolute inset-0 w-full h-full">
             {/* The covers already include a play icon */}
-            <img src={video.preview} alt="" className="w-full h-full object-cover" />
+            <img src={video.preview} alt="" loading="lazy" className="w-full h-full object-cover" />
           </button>
         )}
       </div>
@@ -204,10 +204,11 @@ const Projects: React.FC<ProjectsProps> = ({ language, activeFilter = 'web', onF
           ))}
         </div>
 
-        {activeFilter === 'web' && <Websites language={language} t={t} />}
-        {activeFilter === 'keti' && <DtfVideos language={language} t={t} />}
-        {activeFilter === 'photo' && <PhotoVideo t={t} />}
-        {activeFilter === 'apps' && <Apps language={language} t={t} />}
+        {/* All tabs are in the page so search engines can read them; only the chosen one is shown */}
+        <div hidden={activeFilter !== 'web'}><Websites language={language} t={t} /></div>
+        <div hidden={activeFilter !== 'keti'}><DtfVideos language={language} t={t} /></div>
+        <div hidden={activeFilter !== 'photo'}><PhotoVideo t={t} /></div>
+        <div hidden={activeFilter !== 'apps'}><Apps language={language} t={t} /></div>
 
         {/* Bottom CTA to inquire */}
         <Reveal direction="up" delay={200} className="mt-14 text-center">

@@ -3,94 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Keti Studios | Spletne strani, DTF tisk, foto & video</title>
-    <meta name="description" content="Keti Studios: izdelava spletnih strani, DTF tisk na vse vrste tekstila ter fotografija in videografija." />
-    <meta property="og:title" content="Keti Studios | Spletne strani, DTF tisk, foto & video" />
-    <meta property="og:description" content="Keti Studios: izdelava spletnih strani, DTF tisk na vse vrste tekstila ter fotografija in videografija." />
-    <link rel="canonical" href="https://ketistudios.com/" />
-    <meta property="og:url" content="https://ketistudios.com/" />
-    <meta property="og:image" content="https://ketistudios.com/keti_studios_logo.png" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              background: '#09090b', // zinc-950
-              cream: '#f1ece3', // logo
-              neon: {
-                green: '#ccff00',
-                pink: '#ff00ff'
-              }
-            },
-            fontFamily: {
-              sans: ['Inter', 'system-ui', 'sans-serif'],
-              display: ['Clash Display', 'Inter', 'system-ui', 'sans-serif'], // Fallback to Inter
-            },
-            animation: {
-              'marquee': 'marquee 25s linear infinite',
-              'spin-slow': 'spin 12s linear infinite',
-              'float': 'float 6s ease-in-out infinite',
-            },
-            keyframes: {
-              marquee: {
-                '0%': { transform: 'translateX(0%)' },
-                '100%': { transform: 'translateX(-100%)' },
-              },
-              float: {
-                '0%, 100%': { transform: 'translateY(0)' },
-                '50%': { transform: 'translateY(-20px)' },
-              }
-            }
-          }
-        }
-      }
-    </script>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
-      /* Basic reset to ensure dark theme looks good everywhere */
-      body {
-        background-color: #09090b;
-        color: #f4f4f5; /* zinc-100 */
-        font-family: 'Inter', sans-serif;
-        overflow-x: hidden;
-      }
-      
-      /* Custom selection color */
-      ::selection {
-        background: #ccff00;
-        color: #000;
-      }
-
-      /* Hide scrollbar for cleaner edgy look but keep functionality */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #09090b;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #27272a;
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #ccff00;
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/"
-  }
-}
-</script>
-</head>
+    <meta name="theme-color" content="#09090b" />
+    <!-- Title, description and structured data come from seo.ts (see scripts/prerender.mjs) -->
+    <!--app-head-->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" />
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  </head>
   <body class="antialiased selection:bg-neon-green selection:text-black">
-    <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>
