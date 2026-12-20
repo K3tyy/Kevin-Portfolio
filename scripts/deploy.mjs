@@ -58,7 +58,7 @@ try {
 
   const manifestPath = path.join(dir, MANIFEST);
   const previous = fs.existsSync(manifestPath)
-    ? fs.readFileSync(manifestPath, 'utf8').split('\n').filter(Boolean)
+    ? fs.readFileSync(manifestPath, 'utf8').split(/\r?\n/).filter(Boolean)
     : [];
   const owned = new Set([...previous, ...ALWAYS_OWNED]);
   const next = fs.readdirSync(dist);
