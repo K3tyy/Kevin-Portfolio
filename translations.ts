@@ -107,9 +107,14 @@ export interface Translations {
       messageLabel: string;
       messagePlaceholder: string;
       submitBtn: string;
+      sendingBtn: string;
       successTitle: string;
       successMsg: string;
       backBtn: string;
+      errorMsg: string;
+      errorTooMany: string;
+      errorLink: string;
+      deliveryNote: string;
     };
     socialsTitle: string;
     emailLabel: string;
@@ -208,8 +213,7 @@ export const translations: Record<Language, Translations> = {
           highlights: [
             "Fotografije izdelkov, ljudi in prostorov",
             "Kratki videi za družbena omrežja",
-            "Daljši posnetki in predstavitve",
-            "Montaža v DaVinci Resolvu in CapCutu"
+            "Daljši posnetki in predstavitve"
           ],
           ctaText: "Poglej video",
           categoryFilter: "photo"
@@ -305,9 +309,14 @@ export const translations: Record<Language, Translations> = {
         messageLabel: "04. Opiši svojo idejo ali vprašanje",
         messagePlaceholder: "Rabil bi spletno stran / tisk na majice / fotografiranje ali video...",
         submitBtn: "POŠLJI SPOROČILO",
-        successTitle: "Sporočilo je pripravljeno",
-        successMsg: "Odpreti bi se moral tvoj e-poštni program s pripravljenim sporočilom. Tam samo še klikni Pošlji. Če se ni odprl, mi piši neposredno na:",
-        backBtn: "Nazaj na obrazec"
+        sendingBtn: "POŠILJAM ...",
+        successTitle: "Sporočilo je poslano",
+        successMsg: "Hvala! Odgovoril ti bom na:",
+        backBtn: "Pošlji novo sporočilo",
+        errorMsg: "Sporočila ni bilo mogoče poslati. Preveri e-naslov in poskusi znova.",
+        errorTooMany: "Poslanih je bilo preveč sporočil. Poskusi znova malo kasneje.",
+        errorLink: "Ali pa ga pošlji iz svojega e-poštnega programa",
+        deliveryNote: "Sporočilo mi dostavi storitev"
       },
       socialsTitle: "Direkten stik & družbena omrežja",
       emailLabel: "Email naslov"
@@ -404,8 +413,7 @@ export const translations: Record<Language, Translations> = {
           highlights: [
             "Photos of products, people and spaces",
             "Short videos for social media",
-            "Longer videos and presentations",
-            "Editing in DaVinci Resolve and CapCut"
+            "Longer videos and presentations"
           ],
           ctaText: "See the video",
           categoryFilter: "photo"
@@ -501,9 +509,14 @@ export const translations: Record<Language, Translations> = {
         messageLabel: "04. Describe your vision or question",
         messagePlaceholder: "I'm looking for a website / printed t-shirts / photos or video...",
         submitBtn: "SEND MESSAGE",
-        successTitle: "Your message is ready",
-        successMsg: "Your email app should have opened with the message filled in. Just press Send there. If it didn't open, email me directly at:",
-        backBtn: "Back to the form"
+        sendingBtn: "SENDING ...",
+        successTitle: "Message sent",
+        successMsg: "Thank you! I'll reply to:",
+        backBtn: "Send another message",
+        errorMsg: "Your message couldn't be sent. Check your email address and try again.",
+        errorTooMany: "Too many messages have been sent. Please try again a little later.",
+        errorLink: "Or send it from your own email app",
+        deliveryNote: "Your message is delivered to me by"
       },
       socialsTitle: "Direct Contact & Social Media",
       emailLabel: "Email address"

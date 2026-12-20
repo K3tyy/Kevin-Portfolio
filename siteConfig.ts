@@ -4,6 +4,11 @@ export const SITE_URL = 'https://ketistudios.com';
 
 export const CONTACT_EMAIL = 'info@ketistudios.com';
 
+// The contact form is delivered to CONTACT_EMAIL by https://web3forms.com.
+// The access key is public by design: it can only send messages to that inbox.
+export const CONTACT_ENDPOINT = 'https://api.web3forms.com/submit';
+export const CONTACT_ACCESS_KEY = '5a286054-ff53-46b3-84f2-9f0e6707f4c5';
+
 export const SOCIALS = {
   tiktok: 'https://www.tiktok.com/@ketistudios',
   instagram: 'https://www.instagram.com/ketistudios',

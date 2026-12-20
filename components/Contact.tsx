@@ -1,31 +1,60 @@
 import React, { useState } from 'react';
 import Reveal from './Reveal';
 import { Language, translations } from '../translations';
-import { CONTACT_EMAIL, SOCIALS } from '../siteConfig';
+import { CONTACT_ACCESS_KEY, CONTACT_EMAIL, CONTACT_ENDPOINT, SOCIALS } from '../siteConfig';
 
 interface ContactProps {
   language: Language;
 }
 
+type Status = 'idle' | 'sending' | 'sent' | 'failed' | 'tooMany';
+
+const EMPTY_FORM = { name: '', email: '', service: 'keti', message: '' };
+
 const Contact: React.FC<ContactProps> = ({ language }) => {
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    service: 'keti',
-    message: ''
-  });
+  const [status, setStatus] = useState<Status>('idle');
+  const [sentFrom, setSentFrom] = useState('');
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   const t = translations[language].contact;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const services = t.form.services as Record<string, string>;
+  const subject = `${services[formData.service]} - ${formData.name}`;
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const services = t.form.services as Record<string, string>;
-    const subject = `${services[formData.service]} - ${formData.name}`;
+    if (status === 'sending') return;
+    const body = new FormData(e.currentTarget);
+    body.set('access_key', CONTACT_ACCESS_KEY);
+    body.set('from_name', 'Keti Studios');
+    body.set('subject', subject);
+    body.set('service', services[formData.service]);
+    body.set('language', language);
+    setStatus('sending');
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body,
+        signal: AbortSignal.timeout?.(20000)
+      });
+      const reply = await response.json();
+      if (response.ok && reply.success === true) {
+        setSentFrom(formData.email);
+        setFormData(EMPTY_FORM);
+        setStatus('sent');
+      } else {
+        setStatus(response.status === 429 ? 'tooMany' : 'failed');
+      }
+    } catch {
+      setStatus('failed');
+    }
+  };
+
+  // Fallback when sending fails: the same message in the visitor's own email app.
+  const mailtoLink = () => {
     const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
-    // No backend: hand the message to the visitor's own email app.
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSubmitted(true);
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -144,8 +173,8 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
             <div className="absolute top-0 right-0 w-12 h-12 border-t-4 border-r-4 border-neon-green -translate-y-2 translate-x-2 transition-transform duration-300 group-hover:translate-x-3 group-hover:-translate-y-3"></div>
             <div className="absolute bottom-0 left-0 w-12 h-12 border-b-4 border-l-4 border-neon-pink translate-y-2 -translate-x-2 transition-transform duration-300 group-hover:-translate-x-3 group-hover:translate-y-3"></div>
 
-            {submitted ? (
-              <div className="py-12 text-center flex flex-col items-center justify-center gap-4">
+            {status === 'sent' ? (
+              <div role="status" className="py-12 text-center flex flex-col items-center justify-center gap-4">
                 <span className="w-16 h-16 rounded-full bg-neon-green/20 border-2 border-neon-green text-neon-green flex items-center justify-center text-3xl font-black">
                   ✓
                 </span>
@@ -154,11 +183,11 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                 </h3>
                 <p className="text-zinc-300 max-w-sm font-mono text-sm">
                   {t.form.successMsg}{' '}
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-neon-green underline underline-offset-4">{CONTACT_EMAIL}</a>
+                  <span className="block mt-1 text-neon-green break-all">{sentFrom}</span>
                 </p>
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => setStatus('idle')}
                   className="text-xs font-mono text-zinc-400 hover:text-white underline underline-offset-4 py-2"
                 >
                   {t.form.backBtn}
@@ -175,6 +204,9 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   <input 
                     type="text" 
                     id="name" 
+                    name="name"
+                    autoComplete="name"
+                    maxLength={100}
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -191,6 +223,9 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   <input 
                     type="email" 
                     id="email" 
+                    name="email"
+                    autoComplete="email"
+                    maxLength={254}
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -206,6 +241,7 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   </label>
                   <select
                     id="service"
+                    name="service"
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     className="w-full bg-zinc-950 border border-zinc-800 focus:border-neon-green p-3.5 text-white text-base rounded-sm focus:outline-none transition-colors font-mono cursor-pointer"
@@ -224,6 +260,8 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   </label>
                   <textarea 
                     id="message" 
+                    name="message"
+                    maxLength={5000}
                     rows={4}
                     required
                     value={formData.message}
@@ -233,13 +271,30 @@ const Contact: React.FC<ContactProps> = ({ language }) => {
                   ></textarea>
                 </div>
 
+                {/* Trap for bots: people never see this box, and Web3Forms drops messages that tick it */}
+                <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" className="hidden" />
+
+                {(status === 'failed' || status === 'tooMany') && (
+                  <div role="alert" className="border border-neon-pink bg-neon-pink/10 rounded-sm p-4 text-sm text-white">
+                    <p>{status === 'tooMany' ? t.form.errorTooMany : t.form.errorMsg}</p>
+                    <a href={mailtoLink()} className="inline-block py-2.5 -mb-2.5 text-neon-green underline underline-offset-4">
+                      {t.form.errorLink}
+                    </a>
+                  </div>
+                )}
+
                 {/* Submit button */}
                 <button 
                   type="submit" 
-                  className={`mt-2 py-4 px-8 font-black uppercase tracking-widest text-sm sm:text-base transition-all duration-300 border-2 rounded-sm bg-neon-green text-black border-neon-green hover:bg-white hover:border-white shadow-[0_0_20px_rgba(204,255,0,0.25)]`}
+                  disabled={status === 'sending'}
+                  className={`mt-2 py-4 px-8 font-black uppercase tracking-widest text-sm sm:text-base transition-all duration-300 border-2 rounded-sm bg-neon-green text-black border-neon-green hover:bg-white hover:border-white shadow-[0_0_20px_rgba(204,255,0,0.25)] disabled:opacity-60 disabled:cursor-wait`}
                 >
-                  {t.form.submitBtn}
+                  {status === 'sending' ? t.form.sendingBtn : t.form.submitBtn}
                 </button>
+                <p className="-mt-2 text-xs text-zinc-400">
+                  {t.form.deliveryNote}{' '}
+                  <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer" className="inline-block py-2 underline underline-offset-4 hover:text-white">Web3Forms</a>.
+                </p>
               </form>
             )}
 
