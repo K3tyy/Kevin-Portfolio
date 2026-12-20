@@ -26,10 +26,11 @@ const git = (args, cwd) => execFileSync('git', args, { cwd, stdio: 'inherit' });
 // Waits until the new version is live, then tells Bing, Yandex and other IndexNow search engines.
 // (Google does not support IndexNow; it uses the sitemap and Search Console.)
 async function announce() {
-  const version = fs.readdirSync(path.join(dist, 'assets')).find((name) => name.endsWith('.js'));
+  const normalize = (text) => text.replace(/\r\n/g, '\n').trim();
+  const expected = normalize(fs.readFileSync(path.join(dist, 'index.html'), 'utf8'));
   for (let attempt = 1; ; attempt += 1) {
     const html = await fetch(`${SITE}/?v=${Date.now()}`).then((r) => r.text(), () => '');
-    if (html.includes(version)) break;
+    if (normalize(html) === expected) break;
     if (attempt === 30) {
       console.log(`Pushed, but ${SITE} does not show the new version yet. Check again in a few minutes.`);
       return;
