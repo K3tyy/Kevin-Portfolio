@@ -18,6 +18,8 @@ export const SOCIALS = {
 
 export interface WebsiteProject {
   url: string;
+  /** Address that opens the site in English, if it has one */
+  urlEn?: string;
   title: string;
   descriptionSl: string;
   descriptionEn: string;
@@ -25,8 +27,18 @@ export interface WebsiteProject {
   image?: string;
 }
 
-// TODO: add the real websites here. While empty, the showcase says "coming soon".
-export const WEBSITES: WebsiteProject[] = [];
+// While empty, the showcase says "coming soon".
+export const WEBSITES: WebsiteProject[] = [
+  {
+    // Deploys itself into burger-place/ of the K3tyy/ketistudios.com repo, like the apps below.
+    url: `${SITE_URL}/burger-place/`,
+    urlEn: `${SITE_URL}/burger-place/?lang=en`,
+    title: 'Burger Place',
+    descriptionSl: 'Demo stran za izmišljeno restavracijo. Meni po kategorijah, prikaz, ali je lokal odprt, in igriv del, kjer si sam sestaviš burger. V slovenščini in angleščini.',
+    descriptionEn: 'Demo site for a fictional restaurant. A menu by category, a live open or closed sign, and a playful section where you build your own burger. In Slovenian and English.',
+    image: '/work/burger-place.webp',
+  },
+];
 
 // Embedded as a player in the showcase.
 export const YOUTUBE_VIDEO_URL: string = 'https://youtu.be/Jvt0mkw1ibY';

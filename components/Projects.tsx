@@ -28,25 +28,32 @@ const Websites: React.FC<{ language: Language; t: ProjectsText }> = ({ language,
   if (WEBSITES.length === 0) {
     return <PendingCard text={t.webPending} badge={t.comingSoonBadge} />;
   }
+  // A single site gets one wide card with the picture beside the text, so half the row is not empty.
+  const single = WEBSITES.length === 1;
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {WEBSITES.map((site) => (
         <a
           key={site.url}
-          href={site.url}
+          href={language === 'en' && site.urlEn ? site.urlEn : site.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group bg-zinc-900 border-2 border-zinc-800 hover:border-neon-green rounded-sm overflow-hidden transition-colors flex flex-col"
+          className={`group bg-zinc-900 border-2 border-zinc-800 hover:border-neon-green rounded-sm overflow-hidden transition-colors flex flex-col ${
+            single ? 'md:col-span-2 md:flex-row' : ''
+          }`}
         >
           {site.image && (
-            <img src={site.image} alt={site.title} loading="lazy" className="w-full aspect-video object-cover object-top" />
+            <div className={`overflow-hidden ${single ? 'md:w-3/5 md:shrink-0' : ''}`}>
+              <img src={site.image} alt={site.title} loading="lazy" className={`w-full aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-105 ${single ? 'md:h-full' : ''}`} />
+            </div>
           )}
-          <div className="p-6 flex flex-col flex-1">
+          <div className={`p-6 flex flex-col flex-1 ${single ? 'md:p-10 md:justify-center' : ''}`}>
             <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">{site.title}</h3>
             <p className="text-sm text-zinc-300 leading-relaxed mt-2 mb-5">
               {language === 'sl' ? site.descriptionSl : site.descriptionEn}
             </p>
-            <span className="mt-auto text-sm font-bold text-neon-green group-hover:text-white transition-colors">{t.visitSite} ↗</span>
+            <span className={`text-sm font-bold text-neon-green group-hover:text-white transition-colors ${single ? '' : 'mt-auto'}`}>{t.visitSite} ↗</span>
+            <span className="text-xs font-mono text-zinc-400 mt-1 break-all">{site.url.replace(/^https?:\/\/|\/$/g, '')}</span>
           </div>
         </a>
       ))}
