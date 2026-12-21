@@ -34,8 +34,8 @@ export const WEBSITES: WebsiteProject[] = [
     url: `${SITE_URL}/burger-place/`,
     urlEn: `${SITE_URL}/burger-place/?lang=en`,
     title: 'Burger Place',
-    descriptionSl: 'Demo stran za izmišljeno restavracijo. Meni po kategorijah, prikaz, ali je lokal odprt, in igriv del, kjer si sam sestaviš burger. V slovenščini in angleščini.',
-    descriptionEn: 'Demo site for a fictional restaurant. A menu by category, a live open or closed sign, and a playful section where you build your own burger. In Slovenian and English.',
+    descriptionSl: 'Demo stran za izmišljeno restavracijo: meni po kategorijah, prikaz, ali je lokal odprt, galerija in zemljevid. V slovenščini in angleščini.',
+    descriptionEn: 'Demo site for a fictional restaurant: a menu by category, a live open or closed sign, a gallery and a map. In Slovenian and English.',
     image: '/work/burger-place.webp',
   },
 ];
