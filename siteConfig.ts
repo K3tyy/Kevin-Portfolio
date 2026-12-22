@@ -38,6 +38,14 @@ export const WEBSITES: WebsiteProject[] = [
     descriptionEn: 'Demo site for a fictional restaurant: a menu by category, a live open or closed sign, a gallery and a map. In Slovenian and English.',
     image: '/work/burger-place.webp',
   },
+  {
+    // Deploys itself into tattoart/ of the K3tyy/ketistudios.com repo (source: K3tyy/tattoart).
+    url: `${SITE_URL}/tattoart/`,
+    title: 'Nocturne Ink',
+    descriptionSl: 'Demo stran za izmišljen tattoo studio: galerija del s filtri in povečavo, predstavitev studia, potek dela, delovni čas s prikazom, ali je studio odprt, in pogosta vprašanja. Stran je v angleščini.',
+    descriptionEn: 'Demo site for a fictional tattoo studio: a gallery with filters and a lightbox, the studio story, the booking process, opening hours with a live open or closed sign, and an FAQ.',
+    image: '/work/tattoart.webp',
+  },
 ];
 
 // Embedded as a player in the showcase.
