@@ -41,9 +41,10 @@ export const WEBSITES: WebsiteProject[] = [
   {
     // Deploys itself into tattoart/ of the K3tyy/ketistudios.com repo (source: K3tyy/tattoart).
     url: `${SITE_URL}/tattoart/`,
+    urlEn: `${SITE_URL}/tattoart/?lang=en`,
     title: 'Nocturne Ink',
-    descriptionSl: 'Demo stran za izmišljen tattoo studio: galerija del s filtri in povečavo, predstavitev studia, potek dela, delovni čas s prikazom, ali je studio odprt, in pogosta vprašanja. Stran je v angleščini.',
-    descriptionEn: 'Demo site for a fictional tattoo studio: a gallery with filters and a lightbox, the studio story, the booking process, opening hours with a live open or closed sign, and an FAQ.',
+    descriptionSl: 'Demo stran za izmišljen tattoo studio: galerija del s filtri in povečavo, predstavitev studia, potek dela, delovni čas s prikazom, ali je studio odprt, in pogosta vprašanja. V slovenščini in angleščini.',
+    descriptionEn: 'Demo site for a fictional tattoo studio: a gallery with filters and a lightbox, the studio story, the booking process, opening hours with a live open or closed sign, and an FAQ. In Slovenian and English.',
     image: '/work/tattoart.webp',
   },
 ];
