@@ -21,7 +21,7 @@ const getYouTubeId = (url: string): string | null =>
 
 const PendingCard: React.FC<{ title?: string; text: string; badge: string }> = ({ title, text, badge }) => (
   <div className="h-full min-h-[14rem] bg-zinc-900 border-2 border-dashed border-zinc-800 rounded-sm p-6 flex flex-col items-center justify-center text-center">
-    <img src="/keti_studios_logo.webp" alt="" loading="lazy" className="w-28 h-auto opacity-25 mb-4" />
+    <img src="/keti_studios_logo-320.webp" alt="" width={320} height={147} loading="lazy" className="w-28 h-auto opacity-25 mb-4" />
     {title && <h3 className="text-lg font-black uppercase text-white mb-1.5">{title}</h3>}
     <p className="text-sm text-zinc-400 max-w-xs">{text}</p>
     <span className="mt-4 text-xs font-bold text-cream border border-zinc-700 rounded-full px-3 py-1">{badge}</span>
@@ -44,7 +44,7 @@ const Websites: React.FC<{ language: Language; t: ProjectsText }> = ({ language,
         >
           {site.image && (
             <div className="overflow-hidden">
-              <img src={site.image} alt={site.title} loading="lazy" className="w-full aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+              <img src={site.image} alt={site.title} width={800} height={450} loading="lazy" className="w-full aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-105" />
             </div>
           )}
           <div className="p-5 flex flex-col flex-1">
@@ -91,7 +91,7 @@ const DtfCard: React.FC<{ video: DtfVideo; language: Language; t: ProjectsText }
         ) : (
           <button onClick={() => setChoosing(true)} aria-label={`${t.watchVideo}: ${title}`} className="absolute inset-0 w-full h-full">
             {/* The covers already include a play icon */}
-            <img src={video.preview} alt="" loading="lazy" className="w-full h-full object-cover" />
+            <img src={video.preview} alt="" width={360} height={640} loading="lazy" className="w-full h-full object-cover" />
           </button>
         )}
       </div>

@@ -42,8 +42,11 @@ const Navbar: React.FC<NavbarProps> = ({ language, onLanguageChange }) => {
           <div className="flex flex-col">
         <a href="#" className="flex items-center group">
           <img
-             src="/keti_chameleon_logo.webp"
+             src="/keti_chameleon_logo-128.webp"
              alt="Keti Studios"
+             width={128}
+             height={121}
+             fetchPriority="high"
              className="h-11 sm:h-14 w-auto object-contain hover:scale-105 transition-transform"
           />
         </a>

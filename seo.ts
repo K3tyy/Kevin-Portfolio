@@ -1,5 +1,5 @@
 // Everything search engines, AI assistants and link previews read about the site.
-import { CONTACT_EMAIL, SITE_URL, SOCIALS } from './siteConfig';
+import { APPS, CONTACT_EMAIL, SITE_URL, SOCIALS, WEBSITES } from './siteConfig';
 import type { Language } from './translations';
 
 // Proves to Google Search Console that Kevin owns the site. Must stay, or the verification is lost.
@@ -44,6 +44,21 @@ const structuredData = (lang: Language) => {
   const org = { '@id': `${SITE_URL}/#organization` };
   const person = { '@id': `${SITE_URL}/#kevin-kralj` };
   const profiles = [SOCIALS.instagram, SOCIALS.tiktok, SOCIALS.facebook, SOCIALS.youtube];
+  const slovenia = { '@type': 'Country', name: lang === 'sl' ? 'Slovenija' : 'Slovenia' };
+  // The work in the showcase, so search engines connect it to Kevin and Keti Studios.
+  const works = [
+    ...WEBSITES.map((site) => ({
+      name: site.title,
+      url: lang === 'en' && site.urlEn ? site.urlEn : site.url,
+      description: lang === 'sl' ? site.descriptionSl : site.descriptionEn,
+      ...(site.image && { image: SITE_URL + site.image }),
+    })),
+    ...APPS.map((app) => ({
+      name: app.name,
+      url: SITE_URL + app.path,
+      description: lang === 'sl' ? app.descriptionSl : app.descriptionEn,
+    })),
+  ];
 
   return {
     '@context': 'https://schema.org',
@@ -68,10 +83,13 @@ const structuredData = (lang: Language) => {
         email: CONTACT_EMAIL,
         founder: person,
         address: { '@type': 'PostalAddress', addressCountry: 'SI' },
+        areaServed: slovenia,
+        knowsLanguage: LANGUAGES,
+        contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: CONTACT_EMAIL, availableLanguage: ['sl', 'en'] },
         sameAs: profiles,
         makesOffer: SERVICES[lang].map((service) => ({
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', ...service, provider: org },
+          itemOffered: { '@type': 'Service', ...service, provider: org, areaServed: slovenia },
         })),
       },
       {
@@ -86,8 +104,10 @@ const structuredData = (lang: Language) => {
         jobTitle: lang === 'sl' ? 'Ustanovitelj znamke Keti Studios' : 'Founder of Keti Studios',
         worksFor: org,
         knowsAbout: SERVICES[lang].map((service) => service.name),
+        knowsLanguage: LANGUAGES,
         sameAs: profiles,
       },
+      ...works.map((work) => ({ '@type': 'WebSite', ...work, inLanguage: LANGUAGES, creator: person, publisher: org })),
       {
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
@@ -97,6 +117,7 @@ const structuredData = (lang: Language) => {
         inLanguage: lang,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: [org, person],
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}/og-image.png`, width: 1200, height: 630 },
       },
     ],
   };

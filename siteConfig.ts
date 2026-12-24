@@ -23,7 +23,7 @@ export interface WebsiteProject {
   title: string;
   descriptionSl: string;
   descriptionEn: string;
-  /** Screenshot in /public, e.g. "work/example.jpg" */
+  /** Screenshot in /public, e.g. "/work/example.webp": 800 x 450 (16:9), so the page stays light */
   image?: string;
 }
 
@@ -58,7 +58,7 @@ export interface DtfVideo {
   titleEn: string;
   instagram: string;
   tiktok: string;
-  /** Cover image in /public */
+  /** Cover image in /public, 360 x 640 */
   preview: string;
 }
 

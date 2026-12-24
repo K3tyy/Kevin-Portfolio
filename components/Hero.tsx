@@ -21,18 +21,21 @@ const Hero: React.FC<HeroProps> = ({ language }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* Logo: above the headline on phones, beside it on desktop */}
-          <Reveal direction="up" delay={100} className="lg:col-span-6 lg:order-2">
+          <Reveal atLoad direction="up" delay={100} className="lg:col-span-6 lg:order-2">
             <img
               src="/keti_studios_logo.webp"
+              srcSet="/keti_studios_logo-700.webp 700w, /keti_studios_logo.webp 1400w"
+              sizes="(min-width: 1024px) 41vw, (min-width: 640px) 28rem, 21.25rem"
               alt="Keti Studios"
               width={1400}
               height={641}
+              fetchPriority="high"
               className="w-full max-w-[21.25rem] sm:max-w-md lg:max-w-none h-auto"
             />
           </Reveal>
 
           <div className="lg:col-span-6 lg:order-1">
-            <Reveal direction="up" delay={200}>
+            <Reveal atLoad direction="up" delay={200}>
               <h1 className="text-5xl sm:text-7xl leading-[0.95] font-black uppercase tracking-tighter text-cream">
                 {t.titleLead}
                 {t.titleLines.map((line, i) => (
@@ -41,13 +44,13 @@ const Hero: React.FC<HeroProps> = ({ language }) => {
               </h1>
             </Reveal>
 
-            <Reveal direction="up" delay={350} className="mt-6 md:mt-8 max-w-xl">
+            <Reveal atLoad direction="up" delay={350} className="mt-6 md:mt-8 max-w-xl">
               <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
                 {t.bio}
               </p>
             </Reveal>
 
-            <Reveal direction="up" delay={500} className="mt-8 flex flex-wrap items-center gap-4">
+            <Reveal atLoad direction="up" delay={500} className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#projekti"
                 className="px-6 sm:px-8 py-3.5 sm:py-4 bg-neon-green hover:bg-white text-black font-bold uppercase tracking-wider text-xs sm:text-sm transition-colors duration-300 text-center"
@@ -65,7 +68,7 @@ const Hero: React.FC<HeroProps> = ({ language }) => {
         </div>
 
         {/* Age + the three services */}
-        <Reveal direction="up" delay={650} className="mt-12">
+        <Reveal atLoad direction="up" delay={650} className="mt-12">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 pt-6 border-t border-zinc-800">
             <div>
               <span className="block text-xl sm:text-2xl font-black text-cream">{t.age}</span>
@@ -80,7 +83,7 @@ const Hero: React.FC<HeroProps> = ({ language }) => {
           </div>
         </Reveal>
 
-        <Reveal direction="up" delay={750} className="mt-8">
+        <Reveal atLoad direction="up" delay={750} className="mt-8">
           <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300">
             <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse"></span>
             <span>{t.status}</span>

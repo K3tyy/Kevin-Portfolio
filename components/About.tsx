@@ -28,6 +28,8 @@ const About: React.FC<AboutProps> = ({ language }) => {
               <div className="relative overflow-hidden rounded-2xl border-4 border-zinc-800 bg-zinc-900 aspect-square sm:aspect-[4/5] flex items-center justify-center">
                 <img 
                   src="/kevin-kralj.webp"
+                  srcSet="/kevin-kralj-600.webp 600w, /kevin-kralj.webp 900w"
+                  sizes="(min-width: 1024px) 30vw, 100vw"
                   width={900}
                   height={1200}
                   loading="lazy" 
@@ -53,7 +55,12 @@ const About: React.FC<AboutProps> = ({ language }) => {
               <div className="absolute -top-5 -right-3 sm:-right-6 bg-zinc-900 border-2 border-neon-green p-3 sm:p-4 rounded-full w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center animate-float shadow-xl group">
                 <img
                   src="/keti_chameleon_logo.webp"
+                  srcSet="/keti_chameleon_logo-128.webp 128w, /keti_chameleon_logo.webp 400w"
+                  sizes="8rem"
                   alt="Keti Studios"
+                  width={400}
+                  height={377}
+                  loading="lazy"
                   className="w-full h-full object-contain p-1.5 hover:scale-110 transition-transform"
                 />
               </div>

@@ -5,13 +5,16 @@ interface RevealProps {
   delay?: number;
   direction?: 'up' | 'down' | 'left' | 'right' | 'none';
   className?: string;
+  /** For the top of the page: animates with CSS as soon as the page shows, without waiting for JavaScript. */
+  atLoad?: boolean;
 }
 
 const Reveal: React.FC<RevealProps> = ({ 
   children, 
   delay = 0, 
   direction = 'up',
-  className = '' 
+  className = '',
+  atLoad = false,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -42,6 +45,14 @@ const Reveal: React.FC<RevealProps> = ({
       }
     };
   }, []);
+
+  if (atLoad) {
+    return (
+      <div className={`rise ${className}`} style={{ animationDelay: `${delay}ms` }}>
+        {children}
+      </div>
+    );
+  }
 
   const getTransform = () => {
     if (isVisible) return 'translate(0,0)';

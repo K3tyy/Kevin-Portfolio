@@ -179,7 +179,7 @@ export const translations: Record<Language, Translations> = {
           number: "01",
           title: "Spletne strani",
           tag: "REACT • WORDPRESS • PO MERI",
-          desc: "Od preproste predstavitvene strani do zahtevnejšega projekta ali spletne trgovine. Poveš mi, kaj potrebuješ, in naredim stran, ki ustreza temu.",
+          desc: "Izdelava spletnih strani po meri: od preproste predstavitvene strani do zahtevnejšega projekta ali spletne trgovine. Poveš mi, kaj potrebuješ, in naredim stran, ki ustreza temu.",
           highlights: [
             "Enostranske in večstranske spletne strani",
             "Spletne trgovine z WooCommerce",
@@ -194,7 +194,7 @@ export const translations: Record<Language, Translations> = {
           number: "02",
           title: "DTF tisk",
           tag: "TISK NA VSE VRSTE TEKSTILA",
-          desc: "Tvoj motiv, logotip ali napis na poljubnem tekstilu. Za posameznike, ekipe in podjetja.",
+          desc: "Potisk majic in drugega tekstila: tvoj motiv, logotip ali napis na poljubnem kosu. Za posameznike, ekipe in podjetja.",
           highlights: [
             "Majice, puloverji, kape, torbe in delovna oblačila",
             "Večbarvni motivi brez omejitve barv",
@@ -379,7 +379,7 @@ export const translations: Record<Language, Translations> = {
           number: "01",
           title: "Websites",
           tag: "REACT • WORDPRESS • CUSTOM",
-          desc: "From a simple presentation page to a more complex project or online store. Tell me what you need and I'll build a site that fits.",
+          desc: "Custom website design and development: from a simple presentation page to a more complex project or online store. Tell me what you need and I'll build a site that fits.",
           highlights: [
             "One-page and multi-page websites",
             "Online stores with WooCommerce",
@@ -394,7 +394,7 @@ export const translations: Record<Language, Translations> = {
           number: "02",
           title: "DTF printing",
           tag: "PRINT ON ANY FABRIC",
-          desc: "Your design, logo or text on any fabric. For individuals, teams and businesses.",
+          desc: "Custom t-shirt and fabric printing: your design, logo or text on any piece. For individuals, teams and businesses.",
           highlights: [
             "T-shirts, hoodies, caps, bags and workwear",
             "Full-color designs with no color limit",
