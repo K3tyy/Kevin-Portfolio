@@ -47,6 +47,15 @@ export const WEBSITES: WebsiteProject[] = [
     descriptionEn: 'Demo site for a fictional tattoo studio: a gallery with filters and a lightbox, the studio story, the booking process, opening hours with a live open or closed sign, and an FAQ. In Slovenian and English.',
     image: '/work/tattoart.webp',
   },
+  {
+    // Deploys itself into autostudio/ of the K3tyy/ketistudios.com repo (source: K3tyy/autostudio).
+    url: `${SITE_URL}/autostudio/`,
+    urlEn: `${SITE_URL}/autostudio/?lang=en`,
+    title: 'Obsidian Auto Studio',
+    descriptionSl: 'Demo stran za izmišljen studio za nego avtomobilov: drsnik pred in po korekciji laka, cenik paketov, izračun ponudbe glede na velikost vozila in potek dela. V slovenščini in angleščini.',
+    descriptionEn: 'Demo site for a fictional car detailing studio: a before and after slider for paint correction, package prices, a quote calculator based on vehicle size, and the step-by-step process. In Slovenian and English.',
+    image: '/work/autostudio.webp',
+  },
 ];
 
 // Embedded as a player in the showcase.
