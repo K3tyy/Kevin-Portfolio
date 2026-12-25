@@ -25,10 +25,21 @@ export interface WebsiteProject {
   descriptionEn: string;
   /** Screenshot in /public, e.g. "/work/example.webp": 800 x 450 (16:9), so the page stays light */
   image?: string;
+  /** A real client's site (not a demo): the client is its publisher, Keti Studios made it */
+  client?: boolean;
 }
 
 // While empty, the showcase says "coming soon".
 export const WEBSITES: WebsiteProject[] = [
+  {
+    // Client site on its own domain; the footer credits Keti Studios.
+    url: 'https://mizarstvokosi.si/',
+    title: 'Mizarstvo Kosi',
+    descriptionSl: 'Spletna stran za MK Mizarstvo Kristjan Kosi, družinsko mizarstvo s pohištvom po meri: svoja podstran za vsako od osmih storitev, galerija del, zgodba podjetja in kontakt. V slovenščini.',
+    descriptionEn: 'Website for MK Mizarstvo Kristjan Kosi, a family carpentry business making custom furniture: a page for each of its eight services, a gallery, the company story and contact details. In Slovenian.',
+    image: '/work/mizarstvo-kosi.webp',
+    client: true,
+  },
   {
     // Deploys itself into burger-place/ of the K3tyy/ketistudios.com repo, like the apps below.
     url: `${SITE_URL}/burger-place/`,

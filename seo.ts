@@ -48,6 +48,8 @@ const structuredData = (lang: Language) => {
   // The work in the showcase, so search engines connect it to Kevin and Keti Studios.
   const works = [
     ...WEBSITES.map((site) => ({
+      // A client publishes their own site; demos and apps are published by Keti Studios.
+      ...(!site.client && { publisher: org }),
       name: site.title,
       url: lang === 'en' && site.urlEn ? site.urlEn : site.url,
       description: lang === 'sl' ? site.descriptionSl : site.descriptionEn,
@@ -55,6 +57,7 @@ const structuredData = (lang: Language) => {
     })),
     ...APPS.map((app) => ({
       name: app.name,
+      publisher: org,
       url: SITE_URL + app.path,
       description: lang === 'sl' ? app.descriptionSl : app.descriptionEn,
     })),
@@ -107,7 +110,7 @@ const structuredData = (lang: Language) => {
         knowsLanguage: LANGUAGES,
         sameAs: profiles,
       },
-      ...works.map((work) => ({ '@type': 'WebSite', ...work, inLanguage: LANGUAGES, creator: person, publisher: org })),
+      ...works.map((work) => ({ '@type': 'WebSite', ...work, creator: person })),
       {
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
