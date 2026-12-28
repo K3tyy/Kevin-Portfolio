@@ -61,7 +61,7 @@ const Websites: React.FC<{ language: Language; t: ProjectsText }> = ({ language,
   );
 };
 
-const DtfCard: React.FC<{ video: DtfVideo; language: Language; t: ProjectsText }> = ({ video, language, t }) => {
+const DtfCard: React.FC<{ video: DtfVideo; language: Language; t: ProjectsText; className?: string }> = ({ video, language, t, className = '' }) => {
   const [choosing, setChoosing] = useState(false);
   const title = language === 'sl' ? video.titleSl : video.titleEn;
   const links = [
@@ -70,7 +70,7 @@ const DtfCard: React.FC<{ video: DtfVideo; language: Language; t: ProjectsText }
   ];
 
   return (
-    <div>
+    <div className={className}>
       <div className="relative w-full aspect-[9/16] bg-zinc-900 border-2 border-zinc-800 hover:border-orange-500 transition-colors rounded-sm overflow-hidden">
         {choosing ? (
           <div className="absolute inset-0 p-3 sm:p-4 flex flex-col items-center justify-center gap-2.5">
@@ -110,10 +110,17 @@ const DtfVideos: React.FC<{ language: Language; t: ProjectsText }> = ({ language
         <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white mb-1.5">{t.dtfTitle}</h3>
         <p className="text-sm text-zinc-300 leading-relaxed">{t.dtfDesc}</p>
       </div>
-      {/* Phone-shaped videos: two side by side on a phone, up to 12rem wide on bigger screens */}
-      <div className="grid gap-4 sm:gap-6 justify-center grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(10rem,12rem))]">
-        {DTF_VIDEOS.map((video) => (
-          <DtfCard key={video.preview} video={video} language={language} t={t} />
+      {/* Phone-shaped videos: two side by side on a phone (an odd last one centered below them),
+          12rem wide and centered in rows on bigger screens */}
+      <div className="grid gap-4 grid-cols-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-6">
+        {DTF_VIDEOS.map((video, i) => (
+          <DtfCard
+            key={video.preview}
+            video={video}
+            language={language}
+            t={t}
+            className={`sm:w-48 ${DTF_VIDEOS.length % 2 === 1 && i === DTF_VIDEOS.length - 1 ? 'col-span-2 justify-self-center w-[calc(50%-0.5rem)]' : ''}`}
+          />
         ))}
       </div>
     </div>

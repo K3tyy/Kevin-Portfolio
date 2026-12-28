@@ -98,6 +98,13 @@ export const DTF_VIDEOS: DtfVideo[] = [
     tiktok: 'https://www.tiktok.com/@ketistudios/video/7716607835332758817',
     preview: '/work/dtf-yamal.jpg',
   },
+  {
+    titleSl: '3. del: majica za 60. rojstni dan',
+    titleEn: 'Part 3: 60th birthday shirt',
+    instagram: 'https://www.instagram.com/reel/DhczA0fsj-O/',
+    tiktok: 'https://www.tiktok.com/@ketistudios/video/7723936178029759783',
+    preview: '/work/dtf-60-rojstni-dan.webp',
+  },
 ];
 
 export interface AppProject {
