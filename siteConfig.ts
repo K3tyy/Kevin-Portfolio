@@ -67,15 +67,6 @@ export const WEBSITES: WebsiteProject[] = [
     descriptionEn: 'Demo site for a fictional car detailing studio: a before and after slider for paint correction, package prices, a quote calculator based on vehicle size, and the step-by-step process. In Slovenian and English.',
     image: '/work/autostudio.webp',
   },
-  {
-    // Deploys itself into gatedrop/ of the K3tyy/ketistudios.com repo.
-    url: `${SITE_URL}/gatedrop/`,
-    urlEn: `${SITE_URL}/gatedrop/?lang=en`,
-    title: 'GateDrop',
-    descriptionSl: 'Iskalnik poceni letov iz Ljubljane in bližnjih letališč: 54 destinacij, cene, ki se samodejno osvežujejo, iskanje po datumih in izračun stroškov vožnje do letališča. V slovenščini in angleščini.',
-    descriptionEn: 'Cheap flight finder for Ljubljana and nearby airports: 54 destinations, prices that refresh automatically, date search and the cost of driving to the airport. In Slovenian and English.',
-    image: '/work/gatedrop.webp',
-  },
 ];
 
 // Embedded as a player in the showcase.
@@ -123,6 +114,8 @@ export interface AppProject {
   icon: string;
   descriptionSl: string;
   descriptionEn: string;
+  /** Screenshot in /public, e.g. "/work/example.webp": 800 x 450 (16:9) */
+  image?: string;
 }
 
 export const APPS: AppProject[] = [
@@ -139,5 +132,13 @@ export const APPS: AppProject[] = [
     icon: '/ajde/icons/icon-192.png',
     descriptionSl: '13 družabnih iger za en telefon. Brez kart in brez registracije: igraš kar v brskalniku, v slovenščini ali angleščini.',
     descriptionEn: '13 party games for one phone. No cards, no sign-up: play right in your browser, in English or Slovenian.',
+  },
+  {
+    name: 'GateDrop',
+    path: '/gatedrop/',
+    icon: '/gatedrop/icon-192.png',
+    descriptionSl: 'Poceni leti iz Ljubljane in bližnjih letališč v 54 krajev. Izbereš kraj, mesec in število noči, aplikacija pa pokaže vse možnosti od najcenejše naprej.',
+    descriptionEn: 'Cheap flights from Ljubljana and nearby airports to 54 places. Pick a place, a month and the number of nights, and see every option, cheapest first.',
+    image: '/work/gatedrop-app.webp',
   },
 ];
