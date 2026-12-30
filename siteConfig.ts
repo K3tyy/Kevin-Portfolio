@@ -105,6 +105,13 @@ export const DTF_VIDEOS: DtfVideo[] = [
     tiktok: 'https://www.tiktok.com/@ketistudios/video/7723936178029759783',
     preview: '/work/dtf-60-rojstni-dan.webp',
   },
+  {
+    titleSl: '4. del: majica za 3. rojstni dan nečakinje',
+    titleEn: "Part 4: my niece's 3rd birthday shirt",
+    instagram: 'https://www.instagram.com/reel/DhibmxnsiMW/',
+    tiktok: 'https://www.tiktok.com/@ketistudios/video/7724742496219155751',
+    preview: '/work/dtf-3-rojstni-dan.jpg',
+  },
 ];
 
 export interface AppProject {
