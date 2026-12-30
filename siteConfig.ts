@@ -67,6 +67,15 @@ export const WEBSITES: WebsiteProject[] = [
     descriptionEn: 'Demo site for a fictional car detailing studio: a before and after slider for paint correction, package prices, a quote calculator based on vehicle size, and the step-by-step process. In Slovenian and English.',
     image: '/work/autostudio.webp',
   },
+  {
+    // Deploys itself into gatedrop/ of the K3tyy/ketistudios.com repo.
+    url: `${SITE_URL}/gatedrop/`,
+    urlEn: `${SITE_URL}/gatedrop/?lang=en`,
+    title: 'GateDrop',
+    descriptionSl: 'Iskalnik poceni letov iz Ljubljane in bližnjih letališč: 54 destinacij, cene, ki se samodejno osvežujejo, iskanje po datumih in izračun stroškov vožnje do letališča. V slovenščini in angleščini.',
+    descriptionEn: 'Cheap flight finder for Ljubljana and nearby airports: 54 destinations, prices that refresh automatically, date search and the cost of driving to the airport. In Slovenian and English.',
+    image: '/work/gatedrop.webp',
+  },
 ];
 
 // Embedded as a player in the showcase.
