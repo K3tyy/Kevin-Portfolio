@@ -156,29 +156,22 @@ const PhotoVideo: React.FC<{ t: ProjectsText }> = ({ t }) => {
 };
 
 const Apps: React.FC<{ language: Language; t: ProjectsText }> = ({ language, t }) => (
-  <div className={`${CARD_GRID} items-start`}>
+  <div className={CARD_GRID}>
     {APPS.map((app) => (
       <a
         key={app.path}
         href={`${SITE_URL}${app.path}`}
-        className={`group ${CARD} hover:border-neon-pink flex flex-col`}
+        className={`group ${CARD} hover:border-neon-pink p-5 flex flex-col`}
       >
-        {app.image && (
-          <div className="overflow-hidden">
-            <img src={app.image} alt="" width={800} height={450} loading="lazy" className="w-full aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-105" />
-          </div>
-        )}
-        <div className="p-5 flex flex-col flex-1">
-          <div className="flex items-center gap-4">
-            <img src={`${SITE_URL}${app.icon}`} alt="" width={56} height={56} loading="lazy" className="w-14 h-14 rounded-xl shrink-0" />
-            <h3 className="text-lg font-black uppercase tracking-tight text-white">{app.name}</h3>
-          </div>
-          <p className="text-sm text-zinc-300 leading-relaxed mt-3 mb-4">
-            {language === 'sl' ? app.descriptionSl : app.descriptionEn}
-          </p>
-          <span className="mt-auto text-sm font-bold text-neon-pink group-hover:text-white transition-colors">{t.openApp} →</span>
-          <span className="text-xs font-mono text-zinc-400 mt-1 break-all">ketistudios.com{app.path.replace(/\/$/, '')}</span>
+        <div className="flex items-center gap-4">
+          <img src={`${SITE_URL}${app.icon}`} alt="" width={56} height={56} loading="lazy" className="w-14 h-14 rounded-xl shrink-0" />
+          <h3 className="text-lg font-black uppercase tracking-tight text-white">{app.name}</h3>
         </div>
+        <p className="text-sm text-zinc-300 leading-relaxed mt-3 mb-4">
+          {language === 'sl' ? app.descriptionSl : app.descriptionEn}
+        </p>
+        <span className="mt-auto text-sm font-bold text-neon-pink group-hover:text-white transition-colors">{t.openApp} →</span>
+        <span className="text-xs font-mono text-zinc-400 mt-1 break-all">ketistudios.com{app.path.replace(/\/$/, '')}</span>
       </a>
     ))}
   </div>

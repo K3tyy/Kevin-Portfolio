@@ -121,8 +121,6 @@ export interface AppProject {
   icon: string;
   descriptionSl: string;
   descriptionEn: string;
-  /** Screenshot in /public, e.g. "/work/example.webp": 800 x 450 (16:9) */
-  image?: string;
 }
 
 export const APPS: AppProject[] = [
@@ -146,6 +144,5 @@ export const APPS: AppProject[] = [
     icon: '/gatedrop/icon-192.png',
     descriptionSl: 'Poceni leti iz Ljubljane in bližnjih letališč v 54 krajev. Izbereš kraj, mesec in število noči, aplikacija pa pokaže vse možnosti od najcenejše naprej.',
     descriptionEn: 'Cheap flights from Ljubljana and nearby airports to 54 places. Pick a place, a month and the number of nights, and see every option, cheapest first.',
-    image: '/work/gatedrop-app.webp',
   },
 ];
