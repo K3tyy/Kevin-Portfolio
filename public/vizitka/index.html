@@ -7,6 +7,7 @@
     Digital business card for the NFC tags: https://ketistudios.com/vizitka/
     Not linked from the site, not in the sitemap and kept out of search results (noindex).
     One self-contained page so it opens instantly after a tap. Contact file: kevin-kralj.vcf in this folder.
+    Compact on purpose: on a phone almost everything fits on one screen.
   -->
   <title>Kevin Kralj · Keti Studios</title>
   <meta name="description" content="Digitalna vizitka Kevina Kralja (Keti), Keti Studios: email, spletna stran in družbena omrežja." />
@@ -24,7 +25,6 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/kevin-kralj-600.webp" as="image" />
   <style>
     /* Inter, served from this site (public/fonts), same as the main page */
     @font-face {
@@ -54,6 +54,7 @@
     }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
+    p { margin: 0; }
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
     :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
@@ -66,91 +67,101 @@
     }
 
     main {
-      width: 100%; max-width: 27rem; margin: 0 auto;
-      padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(2.5rem, env(safe-area-inset-bottom));
+      width: 100%; max-width: 24rem; margin: 0 auto;
+      padding: max(0.5rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+      /* Centred on tall screens; on short ones it simply starts at the top and scrolls */
+      min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center;
     }
 
-    /* Top bar: chameleon + language switch, as in the site's navbar */
-    .top { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; }
-    .kind { display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--z300); }
-    .kind::before { content: ''; width: 1.5rem; height: 2px; background: var(--green); }
-    .lang { display: flex; gap: 0.2rem; padding: 0.2rem; border: 1px solid var(--z800); border-radius: 999px; background: rgba(24, 24, 27, 0.8); }
-    .lang button { min-width: 2.75rem; height: 2.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800; color: var(--z400); }
+    /* Small mono labels with the green line, as on the site */
+    .label { display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--z400); }
+    .label::before { content: ''; flex: none; width: 1.25rem; height: 2px; background: var(--green); }
+
+    /* Top bar: what this is + language switch */
+    .top { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; }
+    .lang { display: flex; gap: 0.15rem; padding: 0.15rem; border: 1px solid var(--z800); border-radius: 999px; background: rgba(24, 24, 27, 0.8); }
+    .lang button { min-width: 2.5rem; height: 2.25rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; color: var(--z400); }
     .lang button[aria-pressed='true'] { background: var(--green); color: #000; }
 
-    /* Portrait with the pink offset block and the chameleon badge, as in "O meni" */
-    .photo { position: relative; margin: 1.75rem 0.75rem 0 0; }
-    .photo::before { content: ''; position: absolute; inset: 0; translate: 0.75rem 0.75rem; background: var(--pink); border-radius: 1rem; }
-    .frame { position: relative; overflow: hidden; aspect-ratio: 5 / 4; border: 4px solid var(--z800); border-radius: 1rem; background: var(--z900); }
-    .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; filter: grayscale(1) contrast(1.1) brightness(1.2); }
-    .frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.25) 45%, transparent 70%); }
-    .tag { position: absolute; z-index: 1; left: 1rem; right: 1rem; bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem;
-      font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
-    .dot { position: relative; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--green); }
+    /* Photo beside the name, like a printed card */
+    .head { display: flex; align-items: center; gap: 1.25rem; margin-top: 0.75rem; }
+    .photo { position: relative; flex: none; width: 7.25rem; margin: 0 0.4rem 0.4rem 0; }
+    .photo::before { content: ''; position: absolute; inset: 0; translate: 0.4rem 0.4rem; background: var(--pink); border-radius: 0.75rem; }
+    .frame { position: relative; overflow: hidden; aspect-ratio: 1; border: 3px solid var(--z800); border-radius: 0.75rem; background: var(--z900); }
+    .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 42%; transform: scale(1.45); transform-origin: 52% 42%;
+      filter: grayscale(1) contrast(1.1) brightness(1.25); }
+    .badge { position: absolute; z-index: 1; top: -0.7rem; right: -0.9rem; width: 2.6rem; height: 2.6rem; padding: 0.4rem;
+      border: 2px solid var(--green); border-radius: 50%; background: var(--z900); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); animation: float 6s ease-in-out infinite; }
+    .badge img { width: 100%; height: 100%; object-fit: contain; }
+    @keyframes float { 50% { transform: translateY(-4px); } }
+
+    .who { min-width: 0; }
+    h1 { margin: 0; font-size: clamp(2rem, 10.5vw, 2.6rem); line-height: 0.92; font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase; color: var(--cream); }
+    h1 .grad { background: linear-gradient(90deg, var(--pink), #c084fc, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .role { margin-top: 0.6rem; display: flex; align-items: baseline; gap: 0.4rem; font-family: var(--mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; line-height: 1.35; text-transform: uppercase; color: var(--green); }
+    .dot { position: relative; flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--green); }
     .dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
     @keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
-    .badge { position: absolute; z-index: 1; top: -1.25rem; right: -0.9rem; width: 5.25rem; height: 5.25rem; padding: 0.85rem;
-      border: 2px solid var(--green); border-radius: 50%; background: var(--z900); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); animation: float 6s ease-in-out infinite; }
-    .badge img { width: 100%; height: 100%; object-fit: contain; }
-    @keyframes float { 50% { transform: translateY(-8px); } }
-
-    /* Name */
-    h1 { margin: 2.25rem 0 0; font-size: clamp(3rem, 15vw, 4.1rem); line-height: 0.92; font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase; color: var(--cream); }
-    h1 .grad { background: linear-gradient(90deg, var(--pink), #c084fc, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .aka { margin: 0.9rem 0 0; display: flex; align-items: center; gap: 0.75rem; font-family: var(--mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--z300); }
-    .aka::before { content: ''; width: 2rem; height: 2px; background: var(--green); }
+    .aka { margin-top: 0.3rem; font-family: var(--mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; line-height: 1.35; text-transform: uppercase; color: var(--z300); }
     .aka b { color: var(--green); font-weight: 800; }
-    .what { margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .what { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.3rem 0.75rem; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
 
     /* Save / share */
-    .actions { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; margin-top: 1.75rem; }
-    .btn { height: 3.5rem; display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0 1.25rem; border-radius: 4px;
-      white-space: nowrap; font-size: 0.85rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; transition: transform 0.15s, background-color 0.2s, border-color 0.2s; }
+    .actions { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; margin-top: 0.9rem; }
+    .btn { height: 2.85rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0 1rem; border-radius: 4px;
+      white-space: nowrap; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; transition: transform 0.15s, background-color 0.2s, border-color 0.2s; }
     .btn:active { transform: scale(0.97); }
-    .btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
-    .save { background: var(--green); color: #000; box-shadow: 0 0 30px rgba(204, 255, 0, 0.25); }
+    .btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
+    .save { background: var(--green); color: #000; box-shadow: 0 0 24px rgba(204, 255, 0, 0.22); }
     .share { border: 2px solid var(--z700); background: rgba(24, 24, 27, 0.8); }
-    /* Small phones: the share button shows only its icon, so "Shrani kontakt" stays on one line */
-    @media (max-width: 379px) {
-      .btn { padding: 0 0.9rem; letter-spacing: 0.04em; }
-      .share { width: 3.5rem; padding: 0; }
-      .share span { display: none; }
-      .go { display: none; }
-      .v { font-size: 0.95rem; }
-    }
-    .note { min-height: 1.25rem; margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.75rem; color: var(--green); text-align: right; }
+    .note { position: absolute; right: 0; top: 100%; margin-top: 0.3rem; font-family: var(--mono); font-size: 0.7rem; color: var(--green); }
 
-    /* Links */
-    .label { margin: 1.5rem 0 0.9rem; display: flex; align-items: center; gap: 0.75rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--z400); }
-    .label::before { content: ''; width: 2rem; height: 2px; background: var(--green); }
-    .links { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
-    .row { display: flex; align-items: center; gap: 0.9rem; padding: 0.65rem 1rem 0.65rem 0.65rem; border: 1px solid var(--z800); border-radius: 6px;
+    /* Links: email and website full width, the four socials two by two */
+    .links { margin-top: 1.25rem; }
+    .links .label { margin-bottom: 0.6rem; }
+    .list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+    .list .wide { grid-column: 1 / -1; }
+    .row { height: 100%; display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.75rem 0.45rem 0.45rem; border: 1px solid var(--z800); border-radius: 6px;
       background: rgba(24, 24, 27, 0.75); transition: transform 0.15s, border-color 0.2s, background-color 0.2s; }
     .row:hover { border-color: var(--c); }
     .row:active { transform: scale(0.98); background: var(--z900); }
-    .ic { flex: none; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border-radius: 6px; background: var(--c); color: var(--ic, #fff); }
-    .ic svg { width: 1.3rem; height: 1.3rem; }
-    .tx { min-width: 0; flex: 1; display: grid; gap: 0.1rem; }
-    .k { font-family: var(--mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--z400); }
-    .v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; font-weight: 700; }
-    .go { flex: none; color: var(--z700); font-size: 1.1rem; transition: color 0.2s; }
+    .ic { flex: none; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 5px; background: var(--c); color: var(--ic, #fff); }
+    .ic svg { width: 1.1rem; height: 1.1rem; }
+    .tx { min-width: 0; flex: 1; display: grid; gap: 0.05rem; }
+    .k { font-family: var(--mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--z400); }
+    .v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; font-weight: 700; }
+    /* In the small tiles the platform is the big text and the handle the small one */
+    .tile .v { font-size: 0.85rem; }
+    .tile .k { letter-spacing: 0.02em; text-transform: none; }
+    .go { flex: none; color: var(--z700); font-size: 0.95rem; transition: color 0.2s; }
     .row:hover .go { color: var(--c); }
 
     /* Closing: logo and the slogan in the hero's colours */
-    .end { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--z800); text-align: center; }
-    .end img { width: 13rem; height: auto; margin: 0 auto; }
-    .slogan { margin: 1.5rem 0 0; font-size: 1.55rem; line-height: 1; font-weight: 900; letter-spacing: -0.04em; text-transform: uppercase; color: var(--cream); }
+    .end { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--z800); }
+    .end img { width: 6.5rem; height: auto; }
+    .slogan { font-size: 0.95rem; line-height: 1.05; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; color: var(--cream); text-align: right; }
     .slogan span { display: block; }
-    .site { display: inline-block; margin-top: 1.25rem; padding: 0.8rem 0.25rem; font-family: var(--mono); font-size: 0.85rem; font-weight: 700; color: var(--z300); border-bottom: 1px solid var(--z700); }
-    .site:hover { color: var(--green); border-color: var(--green); }
 
     .c-green { color: var(--green); } .c-orange { color: var(--orange); } .c-cyan { color: var(--cyan); }
 
     /* Entrance, same feel as the hero */
-    .rise { animation: rise 0.8s ease-out both; }
-    @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+    .rise { animation: rise 0.7s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
     @media (prefers-reduced-motion: reduce) {
       .rise, .badge, .dot::after { animation: none; }
+    }
+
+    /* Small phones: tighter still, and the share button shows only its icon */
+    @media (max-width: 359px) {
+      main { padding-left: 0.75rem; padding-right: 0.75rem; }
+      .head { gap: 1rem; }
+      .photo { width: 6.25rem; }
+      .share { width: 2.85rem; padding: 0; }
+      .share span { display: none; }
+      .go { display: none; }
+      .tile .ic { width: 2rem; height: 2rem; }
+      .row { gap: 0.5rem; }
     }
   </style>
 </head>
@@ -158,30 +169,32 @@
   <div class="glow" aria-hidden="true"></div>
   <main>
     <header class="top">
-      <p class="kind" data-t="kind">Digitalna vizitka</p>
+      <p class="label" data-t="kind">Digitalna vizitka</p>
       <div class="lang" role="group" aria-label="Jezik / Language">
         <button type="button" data-lang="sl" aria-pressed="true">SL</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </header>
 
-    <div class="photo rise">
-      <div class="frame">
-        <img src="/kevin-kralj-600.webp" width="600" height="800" alt="Kevin Kralj" fetchpriority="high" />
+    <div class="head rise">
+      <div class="photo">
+        <div class="frame"><img src="/kevin-kralj-600.webp" width="600" height="800" alt="Kevin Kralj" fetchpriority="high" /></div>
+        <div class="badge"><img src="/keti_chameleon_logo-128.webp" width="128" height="121" alt="" /></div>
       </div>
-      <p class="tag"><span class="dot" aria-hidden="true"></span><span data-t="role">Ustanovitelj Keti Studios</span></p>
-      <div class="badge"><img src="/keti_chameleon_logo-128.webp" width="128" height="121" alt="" /></div>
+      <div class="who">
+        <h1>Kevin<br /><span class="grad">Kralj.</span></h1>
+        <p class="role"><span class="dot" aria-hidden="true"></span><span data-t="role">Ustanovitelj Keti Studios</span></p>
+        <p class="aka"><span data-t="aka">Prijatelji me kličejo</span> <b>Keti</b></p>
+      </div>
     </div>
 
-    <h1 class="rise" style="animation-delay: 100ms">Kevin<br /><span class="grad">Kralj.</span></h1>
-    <p class="aka rise" style="animation-delay: 150ms"><span><span data-t="aka">Prijatelji me kličejo</span> <b>Keti</b></span></p>
-    <p class="what rise" style="animation-delay: 200ms">
+    <p class="what rise" style="animation-delay: 80ms">
       <span class="c-green" data-t="web">Spletne strani</span>
       <span class="c-orange" data-t="dtf">DTF tisk</span>
       <span class="c-cyan" data-t="media">Foto & video</span>
     </p>
 
-    <div class="actions rise" style="animation-delay: 250ms">
+    <div class="actions rise" style="animation-delay: 140ms">
       <!-- No download attribute: iPhones then show the contact card straight away; Android saves it and offers Contacts -->
       <a class="btn save" href="/vizitka/kevin-kralj.vcf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6M22 11h-6" /></svg>
@@ -191,64 +204,61 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
         <span data-t="share">Deli</span>
       </button>
+      <p class="note" id="note" role="status" aria-live="polite"></p>
     </div>
-    <p class="note" id="note" role="status" aria-live="polite"></p>
 
-    <p class="label" data-t="contact">Kontakt & omrežja</p>
-    <ul class="links">
-      <li class="rise" style="animation-delay: 300ms">
-        <a class="row" href="mailto:info@ketistudios.com" style="--c: var(--green); --ic: #000">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg></span>
-          <span class="tx"><span class="k">Email</span><span class="v">info@ketistudios.com</span></span>
-          <span class="go" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="rise" style="animation-delay: 340ms">
-        <a class="row" href="https://ketistudios.com/" data-href-en="https://ketistudios.com/en/" style="--c: var(--orange); --ic: #000">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></span>
-          <span class="tx"><span class="k" data-t="website">Spletna stran</span><span class="v">ketistudios.com</span></span>
-          <span class="go" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="rise" style="animation-delay: 380ms">
-        <a class="row" href="https://www.instagram.com/ketistudios" target="_blank" rel="noopener" style="--c: #dc2743">
-          <span class="ic" style="background: linear-gradient(45deg, #f09433, #dc2743 55%, #bc1888)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><path d="M17.5 6.5h.01" /></svg></span>
-          <span class="tx"><span class="k">Instagram</span><span class="v">@ketistudios</span></span>
-          <span class="go" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="rise" style="animation-delay: 420ms">
-        <a class="row" href="https://www.tiktok.com/@ketistudios" target="_blank" rel="noopener" style="--c: var(--cyan)">
-          <span class="ic" style="background: #000; border: 1px solid var(--z700)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="filter: drop-shadow(1.5px 1.5px 0 #fe2c55) drop-shadow(-1px -1px 0 #25f4ee)"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.42a6.34 6.34 0 0 0-.86-.06 6.34 6.34 0 1 0 6.34 6.34V8.75a8.28 8.28 0 0 0 4.77 1.48v-3.54z" /></svg></span>
-          <span class="tx"><span class="k">TikTok</span><span class="v">@ketistudios</span></span>
-          <span class="go" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="rise" style="animation-delay: 460ms">
-        <a class="row" href="https://www.facebook.com/profile.php?id=61597239714156" target="_blank" rel="noopener" style="--c: #1877f2">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></span>
-          <span class="tx"><span class="k">Facebook</span><span class="v">Keti Studios</span></span>
-          <span class="go" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li class="rise" style="animation-delay: 500ms">
-        <a class="row" href="https://www.youtube.com/@ketistudios" target="_blank" rel="noopener" style="--c: #ff0033">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" /></svg></span>
-          <span class="tx"><span class="k">YouTube</span><span class="v">@ketistudios</span></span>
-          <span class="go" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    </ul>
+    <section class="links">
+      <p class="label" data-t="contact">Kontakt & omrežja</p>
+      <ul class="list">
+        <li class="wide rise" style="animation-delay: 200ms">
+          <a class="row" href="mailto:info@ketistudios.com" style="--c: var(--green); --ic: #000">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg></span>
+            <span class="tx"><span class="k">Email</span><span class="v">info@ketistudios.com</span></span>
+            <span class="go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="wide rise" style="animation-delay: 230ms">
+          <a class="row" href="https://ketistudios.com/" data-href-en="https://ketistudios.com/en/" style="--c: var(--orange); --ic: #000">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></span>
+            <span class="tx"><span class="k" data-t="website">Spletna stran</span><span class="v">ketistudios.com</span></span>
+            <span class="go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="rise" style="animation-delay: 260ms">
+          <a class="row tile" href="https://www.instagram.com/ketistudios" target="_blank" rel="noopener" style="--c: #dc2743">
+            <span class="ic" style="background: linear-gradient(45deg, #f09433, #dc2743 55%, #bc1888)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><path d="M17.5 6.5h.01" /></svg></span>
+            <span class="tx"><span class="v">Instagram</span><span class="k">@ketistudios</span></span>
+          </a>
+        </li>
+        <li class="rise" style="animation-delay: 290ms">
+          <a class="row tile" href="https://www.tiktok.com/@ketistudios" target="_blank" rel="noopener" style="--c: var(--cyan)">
+            <span class="ic" style="background: #000; border: 1px solid var(--z700)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="filter: drop-shadow(1.5px 1.5px 0 #fe2c55) drop-shadow(-1px -1px 0 #25f4ee)"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.42a6.34 6.34 0 0 0-.86-.06 6.34 6.34 0 1 0 6.34 6.34V8.75a8.28 8.28 0 0 0 4.77 1.48v-3.54z" /></svg></span>
+            <span class="tx"><span class="v">TikTok</span><span class="k">@ketistudios</span></span>
+          </a>
+        </li>
+        <li class="rise" style="animation-delay: 320ms">
+          <a class="row tile" href="https://www.facebook.com/profile.php?id=61597239714156" target="_blank" rel="noopener" style="--c: #1877f2">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></span>
+            <span class="tx"><span class="v">Facebook</span><span class="k">Keti Studios</span></span>
+          </a>
+        </li>
+        <li class="rise" style="animation-delay: 350ms">
+          <a class="row tile" href="https://www.youtube.com/@ketistudios" target="_blank" rel="noopener" style="--c: #ff0033">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" /></svg></span>
+            <span class="tx"><span class="v">YouTube</span><span class="k">@ketistudios</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-    <footer class="end">
-      <img src="/keti_studios_logo-700.webp" width="700" height="321" alt="Keti Studios" loading="lazy" />
+    <footer class="end rise" style="animation-delay: 380ms">
+      <a href="https://ketistudios.com/" data-href-en="https://ketistudios.com/en/" aria-label="ketistudios.com"><img src="/keti_studios_logo-320.webp" width="320" height="147" alt="Keti Studios" /></a>
       <p class="slogan">
         <span data-t="s1">Tvoja ideja.</span>
         <span class="c-green" data-t="s2">Na spletu.</span>
         <span class="c-orange" data-t="s3">Na majici.</span>
         <span class="c-cyan" data-t="s4">Na videu.</span>
       </p>
-      <a class="site" href="https://ketistudios.com/" data-href-en="https://ketistudios.com/en/">ketistudios.com ↗</a>
     </footer>
   </main>
 
