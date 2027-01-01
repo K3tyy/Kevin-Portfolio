@@ -6,13 +6,14 @@
     <meta name="theme-color" content="#09090b" />
     <!-- Title, description and structured data come from seo.ts (see scripts/prerender.mjs) -->
     <!--app-head-->
-    <!-- New file names (December 2026), so Google fetches the chameleon instead of its saved ErasmusGo icon.
-         /favicon.ico and /apple-touch-icon.png stay too, because browsers ask for those names on their own. -->
-    <link rel="icon" href="/keti-favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/keti-icon-48.png" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/keti-icon-96.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/keti-icon-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/keti-apple-touch-icon.png" />
+    <!-- Tab icons (January 2027): the chameleon fills 76% of a black square, so Google's round crop
+         leaves a black edge around it. New file names make Google fetch them instead of its saved copy.
+         /favicon.ico and /apple-touch-icon.png hold the same icons, because browsers ask for those names on their own. -->
+    <link rel="icon" href="/icons/keti.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/keti-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/keti-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/keti-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/keti-apple-touch.png" />
     <!-- Inter is served from this site (public/fonts), so the text doesn't wait for another server -->
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
